@@ -189,20 +189,740 @@
     // PASTE YOUR FULL 365 ITEMS INTO EACH ARRAY
     // ==========================================
     const DECKS = {
-      grounding: [
-        "Press both feet flat into the floor and notice the solid support beneath you.",
-        "Box Breathing: Inhale for 4 counts, hold for 4, exhale for 4, hold for 4.",
-        "Check-in: Where in your body are you holding tension right now?",
-        "Name three things within arm's reach and state what each one is used for.",
-        "Take two quick inhales through your nose, then one long exhale through your mouth."
-      ],
-      affirmations: [
-        "I am safe in this present moment.",
-        "Saying 'no' to what drains me is saying 'yes' to my well-being.",
-        "I forgive myself for what I didn't know before I learned it.",
-        "I have rebuilt and adapted before, and I can do it again.",
-        "Today holds small moments of beauty waiting to be noticed."
-      ]
+grounding: parseLines(`
+Check-in: Name three ordinary things you feel thankful for right now.
+Check-in: Identify what your mind or body genuinely needs today.
+Check-in: Pause and name the primary emotion sitting with you right now.
+Check-in: Notice how gently or harshly you have been treating yourself today.
+Check-in: Choose one meaningful thing you want to focus on today.
+Sensory 5-4-3-2-1: Spot five things around you, touch four textures, listen for three sounds, notice two scents, and focus on one taste.
+Control Check: Separate what belongs to you (your words, choices, and boundaries) from what belongs to others.
+Take five slow, deliberate breaths into your belly.
+Bring your full attention back to what is happening in this exact room.
+Put your thoughts onto paper for three uninterrupted minutes.
+Stretch or move your body to release built-up tension.
+Tune into all five of your senses in your immediate environment.
+Play a piece of instrumental or soothing music and follow the melody.
+Reach out to a supportive friend for a brief chat or voice note.
+Connect with a counselor, mentor, or trusted person in your corner.
+Give yourself permission to rest without an agenda.
+Swap your next caffeinated drink for water or herbal tea.
+Sit quietly for three minutes and observe your breath without changing it.
+Step outside for a slow walk and notice the ground under your feet.
+Press both heels firmly into the floor and feel the solid support beneath you.
+Hold a cool glass of water and pay attention to the temperature against your skin.
+Splash cool water across your face and the insides of your wrists.
+Run warm water over your hands for thirty seconds and focus solely on the warmth.
+Hold a piece of ice in your palm until it starts to melt.
+Wrap a cozy blanket or heavy cardigan snugly around your shoulders.
+Place one palm over your chest and the other on your stomach to feel your breath move.
+Reach both arms toward the ceiling, stretch tall, and let them float down slowly.
+Roll your shoulders backward five times, then forward five times.
+Unclench your teeth and let your tongue rest softly at the bottom of your mouth.
+Let your shoulders drop an inch lower away from your ears.
+Rub your hands together until warm, then cup them gently over your closed eyes.
+Touch three contrasting surfaces nearby, such as smooth glass, fabric, and wood.
+Sip a warm beverage slowly, noticing the steam, scent, and heat.
+Eat a small bite of food slowly, paying attention to texture and flavor.
+Chew a piece of mint gum or taste a slice of citrus to reset your senses.
+Inhale the scent of a calming lotion, herb, or candle nearby.
+Step near an open window or doorway and feel the outside air on your skin.
+Stand barefoot on tile, wood, or carpet and notice the texture under your toes.
+Lean your back solidly against a wall or chair and feel it hold your weight.
+Squeeze a pillow or rolled towel firmly for five seconds, then release completely.
+Massage your temples or the soft space between your thumb and index finger.
+Interlace your fingers and press your palms outward for a gentle forearm stretch.
+Shake out your wrists, arms, and ankles for fifteen seconds.
+Tilt your right ear toward your right shoulder, hold for ten seconds, and switch sides.
+Slowly trace the outline of one hand using the index finger of your other hand.
+Sit upright and notice every point where your body contacts the chair.
+Curl your toes tightly for five seconds, then spread them wide and relax.
+Tighten your shoulders for five seconds, then drop them on a long exhale.
+Hug a cushion firmly against your chest for three slow breaths.
+Put on soft, comfortable socks or change into looser clothes.
+Dim bright overhead lights and switch on a softer lamp.
+Crack open a window to bring fresh air into the room.
+Listen carefully for the most distant sound you can detect right now.
+Listen for the quietest sound close to you, including your own breathing.
+Hum a low, steady tone for ten seconds and feel the vibration in your throat and chest.
+Look around and find five objects that are green or blue.
+Pick up a small object and examine its weight, shape, and details as if seeing it for the first time.
+Look out a window and watch clouds, branches, or traffic pass by.
+Rest your eyes on one still point across the room for thirty seconds.
+Count the books, tiles, or vertical lines visible from where you sit.
+Read a nearby label or book title backward, letter by letter.
+Drink a full glass of water in slow, steady sips.
+Take a warm shower and focus on the sound and pressure of the water.
+Wash your hands slowly with soap, paying attention to the lather and scent.
+Rub lotion slowly into your hands, giving attention to each finger.
+Brush or comb your hair slowly from top to ends.
+Gently tap just below your collarbone with two fingers in a calm, steady rhythm.
+Alternate tapping your left and right knees slowly while breathing steadily.
+Sway or rock gently side to side in your seat for one minute.
+Lie flat on your back with knees bent and feel gravity supporting your entire spine.
+Rest your calves up on a chair or wall for five minutes to unwind.
+Do ten slow wall push-ups to feel steadiness and strength in your arms.
+Stand on one foot for twenty seconds while holding a counter, then switch legs.
+Walk slowly across the room, feeling heel, arch, and toes touch the floor.
+Stand in a patch of natural sunlight for two minutes and feel its warmth.
+Look at a favorite photo of a calm place or happy memory.
+Listen to rain, ocean waves, or forest wind audio for three minutes.
+Put on one comforting song and tap your fingers gently to the beat.
+Watch the steady flicker of a small candle flame for one minute.
+Hold a smooth stone, key, or piece of jewelry and feel its edges.
+Gently massage your earlobes between your thumb and forefinger.
+Blink slowly ten times, then let your gaze soften out of focus.
+Place a cool, damp washcloth across the back of your neck.
+Wrap both arms around your ribs in a steady, comforting self-hug.
+Lengthen your spine and imagine a gentle lift at the crown of your head.
+Notice the cool air entering your nostrils and the warmer air leaving.
+Peel a piece of fruit slowly and focus on the fresh scent.
+Tear a scrap piece of paper into small strips to discharge restless energy.
+Draw slow spirals, waves, or parallel lines on a blank sheet of paper.
+Shade or color inside a simple geometric shape for five minutes.
+Check on a houseplant, water it, and inspect its leaves.
+Stroke a pet or run your hand over a soft knit blanket.
+Clear and straighten one small surface, such as your nightstand or desk corner.
+Fold a towel or shirt slowly with deliberate, unhurried movements.
+Wash one mug or dish by hand, focusing on the warm soapy water.
+Step outside at night and look up at the moon or stars.
+Place your fingers on your wrist or neck and notice your steady pulse.
+Touch each fingertip to your thumb one by one, forward and backward.
+Circle your wrists and ankles slowly five times in each direction.
+Take a wide, intentional yawn to trigger a natural release of tension.
+Kick off your shoes and wiggle your toes freely.
+Sit on the edge of a chair, lean forward onto your knees, and let your neck relax.
+Notice the subtle baseline scent of the room you are sitting in.
+Take a slow sip of plain water or herbal tea and notice how clean it tastes.
+Close your eyes for sixty seconds and simply let sounds come and go.
+Box Breath: Inhale for 4 counts, pause for 4, exhale for 4, pause for 4.
+Extended Exhale: Inhale for 4 counts, hold gently for 7, exhale smoothly for 8.
+Double Inhale: Take two short sniffs in through your nose, then one long sigh out.
+Make your exhale two counts longer than your inhale for five cycles.
+Inhale deeply through your nose and sigh out audibly three times.
+Trace a square in the air with your finger, matching one breath side at a time.
+Breathe low into your ribs so your stomach expands gently on the inhale.
+Count backward from 10 to 1, pairing one unhurried breath with each number.
+Silently think "Here" on the inhale and "Now" on the exhale.
+Imagine breathing in clear, cool air and breathing out stale tension.
+Take three slow breaths before unlocking your phone or checking notifications.
+Pause between finishing one task and starting the next for five calm breaths.
+Exhale slowly as if breathing out through a narrow cocktail straw.
+Hold a tissue in front of your mouth and blow gently to keep it fluttering evenly.
+Coherent Breath: Inhale smoothly for 5 seconds and exhale for 5 seconds for two minutes.
+Notice the quiet, natural stillness at the very bottom of each exhale.
+Breathe softly through your nose with your lips closed and jaw relaxed.
+Allow your belly to soften completely every time you breathe in.
+Imagine your ribcage widening outward like an umbrella as you inhale.
+Press one fingertip to your thumb with each breath until you reach your pinky.
+Take one full breath before replying to any urgent message or question.
+Exhale slowly with your mouth closed, making a soft ocean sound in your throat.
+Inhale for 3 counts, pause for 1, and exhale slowly for 6 counts.
+Picture ocean tide rolling up the sand as you inhale and receding as you exhale.
+Count ten consecutive breaths without judging where your mind wanders.
+Let your shoulders melt slightly lower on every single exhale for five breaths.
+Scan your body from head to toe and notice where tension is hiding.
+Imagine sending warmth and space directly into the tightest spot in your body.
+Purse your lips slightly and let the air leak out as slowly as possible.
+Take five slow breaths while looking at a tree, plant, or patch of sky.
+Match your breathing rhythm to your footsteps while walking slowly.
+Breathe in steadiness, breathe out hurry.
+Breathe in patience, breathe out pressure.
+Breathe in clarity, breathe out clutter.
+Rest your hands palms-up on your lap for six quiet, open breaths.
+Rest your hands palms-down on your knees for a grounded, steady feeling.
+Take three slow breaths before stepping out of bed or starting work.
+Take three slow breaths at the end of your shift to mark the close of work.
+Keep your breath smooth and effortless, without forcing deep gulps of air.
+Gently close your right nostril, inhale through the left, then switch sides to exhale.
+Count your breaths from 1 up to 5, then begin again at 1.
+Imagine sturdy roots extending from your feet into the floor on every exhale.
+Let your exhale set down one worry that does not need solving right now.
+Pause at a doorway for one conscious breath before walking into the next room.
+Breathe slowly while reminding yourself that this exact second is safe.
+Take a full breath in, pause briefly at the top, and let everything drop on the exhale.
+Match your breathing to the slow second hand of a clock for one minute.
+Soften your gaze to take in your peripheral vision while taking four slow breaths.
+Inhale through your nose for 4 counts and hum softly on a 6-count exhale.
+Open your fingers wide, let go of your mouse or phone, and take three slow breaths.
+Notice how effortlessly your body breathes on its own when you stop controlling it.
+Close your eyes for five breaths and picture a quiet, familiar room where you feel at ease.
+Slow the end of your exhale until it transitions naturally into the next inhale.
+Uncross your legs, plant both feet flat, and take three grounding breaths.
+Inhale stillness, exhale rush.
+Inhale warmth, exhale stiffness.
+Inhale ease, exhale strain.
+Take one quiet breath and ask yourself what your body needs most right now.
+Let your lower jaw hang slightly loose as you breathe out slowly.
+Take four slow breaths while noticing the solid weight of your hips in the chair.
+Imagine blowing gently on hot tea so it ripples without splashing.
+Pause for one full breath before agreeing to any new request today.
+Take a calm breath after finishing even a tiny item on your list.
+Breathe into the space between your shoulder blades to soften upper-back tension.
+Close out a stressful moment with three long, unhurried exhales.
+Say today's day of the week, full date, and approximate time out loud.
+Name the city, building, and exact room where you are right now.
+Remind yourself of how far you have come in life up to this exact day.
+Name three items within arm's reach and state the purpose of each one.
+Pick a category like fruits, cities, or colors and name ten examples.
+Count backward from 100 by 7s at a calm, unhurried pace.
+Spell your first name and your favorite food backward in your head.
+Name one object or word for each letter of the alphabet from A to Z.
+Describe your immediate room out loud as if painting a picture for a friend.
+List three plain, undeniable facts about this exact moment.
+Separate what is actually happening right now from what your mind is forecasting.
+Ask yourself whether you are in real danger or simply feeling uncomfortable.
+Name your emotion with distance by saying "I notice anxiety is here."
+Picture your thoughts as boats drifting past on a wide river while you sit on the bank.
+Picture your worries as clouds moving across an open sky.
+Say quietly to yourself: "Right here, in this minute, I am okay."
+Choose one small task and give it your undivided attention for ten minutes.
+Close all unused tabs and apps so only one window remains open.
+Place your phone face down or on silent for twenty minutes.
+Set a five-minute timer and allow yourself to sit without doing anything productive.
+Write down every crowded thought on scrap paper, then fold it and set it aside.
+Pick only one priority for today that truly deserves your energy.
+Shrink a large task down to the tiniest two-minute starting step.
+Ask yourself whether this problem will still matter six months from now.
+Notice three things in your immediate surroundings that are working smoothly.
+Recall a past difficulty you navigated and remind yourself how you got through it.
+Name three personal strengths you relied on during a tough season.
+Read one short paragraph or poem slowly, paying attention to each word.
+Run through the lyrics of a calming song from start to finish in your mind.
+Name five people or animals in your life whom you genuinely care about.
+Picture three peaceful places in nature you would love to visit someday.
+Walk through the steps of cooking your favorite comfort meal from scratch.
+Recall three skills you know well today that once felt intimidating.
+Ask yourself if this moment truly requires urgency or just calm attention.
+Schedule a ten-minute window later today for worrying so you can focus now.
+Remind yourself that a loud thought is still just a thought, not a command.
+Ask what advice you would offer a dear friend sitting in your shoes right now.
+Imagine looking back on today from one year in the future.
+Narrow your focus to the next fifteen minutes and let the rest of the day wait.
+Look around and name three objects in the room that carry a good memory.
+Notice how many different shades of light and shadow fall across the room.
+Appreciate three things your body is doing automatically right now to keep you well.
+Balance every "What if it goes wrong?" with "What if it turns out fine?"
+List three pieces of real evidence that contradict your worst-case scenario.
+Remind yourself that you do not have to solve your entire life today.
+Acknowledge a heavy feeling without demanding that it vanish immediately.
+Rate your current energy from 1 to 10 with neutral curiosity.
+Adjust today's expectations to match the actual energy you have available.
+Check when your next break is and protect that time on your schedule.
+Perform one everyday routine, like making tea or washing your face, at half speed.
+Catch extreme words like "always" or "never" in your thoughts and soften them.
+Remind yourself that quiet, invisible progress still counts.
+Name two responsibilities that do not belong to you today.
+Find one small detail in your space that brings a quiet smile.
+Focus on the physical feel and sound of a pen moving across paper.
+Look at a nearby book spine or label and notice its colors and typeface.
+Identify the current season and three subtle signs of it around you.
+Remind yourself that emotions are temporary weather passing through.
+Step away from news and social feeds for the rest of the day.
+Do one thing at a time for the next thirty minutes instead of multitasking.
+Name three small details you appreciate about your home or workspace.
+Check if you need water, food, rest, or quiet before analyzing your mood.
+Give yourself permission to leave an unfinished non-urgent task for tomorrow.
+Read one encouraging sentence out loud to hear the steadiness of your own voice.
+Notice the physical boundary of your skin where you meet the air around you.
+Remind yourself that taking life one hour at a time is completely enough.
+Name one thing you handled thoughtfully earlier this week.
+Imagine setting down a heavy bag filled with other people's expectations.
+Identify the very next physical step in front of you and ignore step ten.
+Anchor yourself by noticing the texture and weight of the clothes you are wearing.
+Feel the solid structure of the floor and building supporting you right now.
+Remind yourself that feeling uncertain does not mean you are unsafe.
+Name one simple thing you are looking forward to this week.
+Look at your hands and appreciate all the care and skill they carry.
+Come back to right here and right now with one slow, grounding breath.
+Check-in: Where in my body am I holding onto unnecessary tightness?
+Check-in: Have I given myself enough water and nourishment today?
+Check-in: What drained my battery today, and what helped recharge it?
+Check-in: What personal boundary needs my protection today?
+Check-in: Am I speaking to myself with the patience I offer people I love?
+Check-in: What is one small win from today worth acknowledging?
+Check-in: What non-essential item can I drop from my list today?
+Check-in: Who or what reminded me that I am supported recently?
+Check-in: What am I mentally replaying that lies outside my control?
+Check-in: What does "good enough" look like for me today?
+Check-in: How can I set myself up for deeper, calmer rest tonight?
+Check-in: What softer emotion is sitting underneath my stress right now?
+Check-in: Am I hurrying out of habit rather than actual necessity?
+Check-in: What is one commitment I can decline this week to protect my peace?
+Check-in: What small, comforting pleasure can I enjoy within the next hour?
+Check-in: What hard moment did I navigate recently that deserves credit?
+Check-in: Where do I need to offer myself a little extra patience today?
+Check-in: What background noise or alert can I mute for the next hour?
+Check-in: What tiny change would make my room feel calmer right now?
+Check-in: What grounding truth do I need to hold close today?
+Check-in: Am I trying to manage someone else's mood or problem?
+Check-in: What is one helpful insight I noticed about myself this week?
+Check-in: What would help tonight feel peaceful and restorative?
+Check-in: Which of my senses feels overstimulated, and how can I give it a rest?
+Check-in: What is one small thing I did today purely for my own well-being?
+Check-in: What worry is holding me back, and what is one tiny step through it?
+Check-in: How have I grown steadier compared to a year ago?
+Check-in: What small mistake or delay can I forgive myself for today?
+Check-in: Who in my life brings calm, grounded energy when we talk?
+Check-in: What ordinary part of my daily routine am I quietly grateful for?
+Check-in: Am I honoring my body's early signals when it asks to slow down?
+Check-in: What expectation am I carrying that nobody actually placed on me?
+Check-in: What is one task I can postpone, delegate, or simplify today?
+Check-in: How can I create a gentle transition between work and rest today?
+Check-in: What core value do I want my choices to reflect today?
+Check-in: When did I feel most grounded and like myself this week?
+Check-in: What simple act of self-respect can I practice right now?
+Check-in: What past moment am I still carrying that has already ended?
+Check-in: What small choice today will my tomorrow self thank me for?
+Check-in: Where can I invite five minutes of stillness into my day?
+Control Check: I cannot steer other people's reactions, only my own tone and boundaries.
+Control Check: I cannot rewrite yesterday, only choose how I care for myself today.
+Control Check: I cannot guarantee every result, only bring honesty to my effort.
+Control Check: I cannot control how quickly others grow, only tend to my own path.
+Control Check: I cannot prevent every delay, only decide how I spend the wait.
+Control Check: I cannot control other people's assumptions, only stay true to my integrity.
+Control Check: I cannot change the weather or traffic, only adjust my pace and preparation.
+Control Check: I cannot force someone to understand me, only communicate clearly.
+Control Check: I cannot quiet the whole world, only cultivate steadiness inside myself.
+Control Check: I cannot control how others spend their energy, only protect my own.
+Action: Step outside for five fresh-air minutes without bringing your phone.
+Action: Send a brief, genuine note of appreciation to someone you value.
+Action: Write down three things you completed today, no matter how modest.
+Action: Make yourself a warm, nourishing meal or favorite snack.
+Action: Smooth your bedsheets or fluff your pillows so tonight feels inviting.
+Action: Tidy one small drawer, bag, or tabletop corner.
+Action: Queue up three songs that reliably help your nervous system unwind.
+Action: Read a few pages of an enjoyable book before turning out the light.
+Action: Spend fifteen minutes creating something with your hands, such as sketching or crafting.
+Action: Watch the sky change at dusk or dawn without checking the clock.
+Action: Put screens away thirty minutes before your target bedtime tonight.
+Action: Write a short encouraging reminder on a note card and keep it in your pocket.
+Action: Do a slow, gentle stretch for your back, hips, and calves before sleep.
+Action: Drink a cup of warm chamomile or herbal tea without scrolling at the same time.
+Action: Touch a leaf, tree trunk, stone, or body of water outdoors.
+Action: Delete ten old screenshots or clutter files from your phone.
+Action: Set a gentle midday chime to remind you to drop your shoulders and breathe.
+Action: Ask for support on one task instead of carrying the entire load solo.
+Action: Use the phrase "Let me check my schedule and get back to you" before saying yes.
+Action: Sit quietly for three minutes holding a warm mug with both hands.
+Action: Cancel or reschedule one non-essential errand to free up breathing room.
+Action: Spend ten minutes on a creative hobby with zero concern for the outcome.
+Action: Take a slow stroll with no destination and no timer running.
+Action: Write a worry on paper, fold it neatly, and tuck it inside a closed drawer.
+Action: Catch your reflection, soften your expression, and wish yourself a gentle day.
+Action: Rest your eyes in a dim, quiet room for ten uninterrupted minutes.
+Action: Refresh one small corner of your room so it feels peaceful to look at.
+Action: Spend time near water—a warm shower, bath, pool, or shoreline.
+Action: Eat your next meal sitting down away from work screens.
+Action: Practice declining a request politely and clearly without over-explaining.
+Action: Name five everyday experiences your senses let you enjoy.
+Action: Stand up from your desk and stretch your arms and spine for two minutes.
+Action: Shift your scenery by moving to a different chair, room, or outdoor spot.
+Action: Let a non-urgent message wait until tomorrow morning.
+Action: Pause and listen to wind, rain, or birds outside for sixty seconds.
+Action: Place a full bottle or glass of water within easy reach right now.
+Action: Wear something soft and comfortable that lets you move easily.
+Action: Mark the end of a long day with a calming wind-down ritual.
+Action: Spot three signs of growth or nature thriving near your home.
+Action: Give yourself permission to go to sleep thirty minutes earlier tonight.
+Check-in: What helped me feel steady or anchored at some point today?
+Check-in: Where can I choose ease over unnecessary struggle right now?
+Check-in: What part of today am I ready to close the door on?
+Check-in: How can I respect my current limits without judging them?
+Check-in: What is one thing my past self handled that makes life easier today?
+Check-in: What small comfort is right here within reach?
+Check-in: Is my breath sitting high in my chest or moving deeply in my ribs?
+Check-in: What responsibility can I set down for the rest of the evening?
+Check-in: How have I demonstrated quiet resilience over the past month?
+Check-in: What boundary protected my energy well recently?
+Check-in: Does my body want gentle movement, stillness, warmth, or nourishment right now?
+Check-in: What task on my mind does not actually need to be rushed?
+Check-in: Who listens to me with patience and zero judgment?
+Check-in: What does a peaceful, grounded day look like for me in this season?
+Check-in: What quiet moment of goodness did I notice today?
+Grounding: Feel the steady pull of gravity holding you safely in place.
+Grounding: Notice how your breath rises and falls like a gentle tide without effort.
+Grounding: Look around the room and remind yourself that you belong right here.
+Grounding: Rest your hand on a cool, solid surface to anchor yourself to this second.
+Grounding: Take one slow breath and soften your forehead, jaw, and fingers.
+Grounding: Listen to the ordinary, peaceful hum of life continuing around you.
+Grounding: Remind yourself that you only ever need to live one moment at a time.
+Grounding: Rest your palm over your heart and feel its steady, faithful rhythm.
+Grounding: Let the rush of the outside world slow down while you stay centered inside.
+Grounding: Notice that in this exact second, nothing is required of you except breathing.
+Grounding: Feel the solid floor beneath your soles and trust that you are supported.
+Grounding: Inhale slowly, rest your eyes on one calming detail, and exhale fully.
+Grounding: Check in with yourself using the warmth of a patient, trusted friend.
+Grounding: Return to your five senses and let them anchor you in the present.
+Grounding: Close your eyes for three calm breaths and thank yourself for showing up today.
+  `),
+affirmations: parseLines(`
+Anxious feelings are something I experience, not who I am.
+Every emotion moves like weather; this wave will pass through.
+I have more inner strength and resilience than I realize in hard moments.
+I am safe right here, and I will find my way through this.
+Thoughts are mental events, not automatic facts.
+Every feeling I have is allowed to exist without shame.
+When tension rises, it is simply my cue to pause and breathe deeply.
+I choose to anchor myself in the present moment right in front of me.
+I pour my energy into what I can influence and release the rest.
+Taking breaks and protecting time for myself is essential, not optional.
+Low-energy, unproductive days are a normal part of being human.
+I am worthy of genuine care, kindness, and steady support.
+The warmth and goodness I admire in others also live inside me.
+On heavy days, simply getting through the day is more than enough.
+I trust myself, honor my path, and stay open to brighter days ahead.
+Welcoming my feelings honestly helps them soften far better than hiding them.
+My emotions carry helpful signals, and I listen to them with curiosity.
+I am inherently worthy of love and belonging just as I am.
+My personal boundaries deserve respect from myself and others.
+Showing up with the best effort I have today is always enough.
+Asking for help is a sign of wisdom and self-awareness.
+My emotional experiences are real and valid.
+I have full permission to say no without guilt.
+Starting over and trying again is always open to me.
+I am capable of building meaningful, wonderful things at my own pace.
+Making mistakes is how I learn, never a measure of my worth.
+I am safe in this present second.
+Discomfort is temporary; I can ride this wave until the water calms.
+My nervous system is learning how to settle into safety again.
+I do not have to believe every worried story my mind invents.
+Steadiness lives within me even when the surface feels choppy.
+I can feel nervous and still move forward thoughtfully.
+My body is trying to keep me safe, and I can thank it while choosing calm.
+I let go of the urge to predict or control every outcome.
+Moving slowly does not mean I am falling behind.
+I am allowed to pause and catch my breath whenever I need to.
+Peace begins the moment I stop fighting what I feel right now.
+I have made it through every difficult day I have ever faced.
+Nothing in this exact moment demands panic from me.
+I can meet heavy moments with one soft, steady breath.
+My mind can quiet down one breath at a time.
+I am grounded, supported, and steady right here.
+Fear is just a passing signal, not an order I have to obey.
+I choose to respond with patience rather than urgency.
+Even when the road looks uncertain, I trust myself to navigate it.
+With every exhale, I release tension I no longer need to hold.
+I am larger than any wave of worry passing through me.
+I do not need every answer today in order to be okay today.
+My peace of mind is worth shielding from unnecessary noise.
+I give myself permission to step back from chaos.
+Small, steady steps will carry me safely through today.
+I am learning to enjoy the quiet spaces between busy hours.
+My worth is never measured by how calm I appear on the outside.
+It is safe for me to lower my guard and exhale slowly.
+I can acknowledge worry without handing it the steering wheel.
+Clarity returns naturally when I give myself space to breathe.
+I am rooted in present reality, not in worst-case imaginings.
+Today, I choose inner peace over rigid perfection.
+My body deserves gentleness whenever it feels overloaded.
+Every conscious breath brings me back to my center.
+I am allowed to move at a sustainable, human pace.
+Storms always pass, and the clear sky remains underneath.
+I trust my ability to recover and reset after stressful moments.
+I can release what lies outside my reach today.
+Quiet steadiness is a genuine strength.
+It is safe to let my mind rest for a while.
+Worrying does not protect me; presence supports me.
+I meet myself with compassion instead of harsh judgment.
+I am secure in who I am, even on shaky days.
+Calm is a daily practice, and I am practicing it right now.
+My heart knows how to return to its steady rhythm.
+I do not have to carry tomorrow's weight on today's shoulders.
+I am allowed to create a pocket of calm in my own space.
+Breathing slowly is enough for this exact moment.
+I release the pressure to fix everything at once.
+I am safe to feel my emotions without judging them.
+My inner steadiness grows stronger every time I pause.
+I choose curiosity over fear when stepping into the unknown.
+Everything does not have to be finished before I allow myself to rest.
+I am grounded like a tree with deep, patient roots.
+I welcome stillness into my mind and body today.
+My calm presence is a gift I offer myself first.
+I can step out of overwhelm one small choice at a time.
+I trust that things can unfold far better than my fears suggest.
+It is safe to let my shoulders drop and my jaw soften.
+Even five minutes of peace is worth savoring.
+Feeling anxious does not make me broken; it makes me human.
+I honor my need for quiet, slowness, and breathing room.
+This moment is manageable, and I am handling it.
+I let go of artificial urgency and step into steady presence.
+My mind deserves kindness, not constant interrogation.
+I feel safe and at home in my own company.
+Peace is always just one slow breath away.
+I trust myself to handle whatever today brings.
+I am calm, capable, and anchored in today.
+I am worthy of respect simply because I am here.
+Saying no to what drains me is saying yes to my well-being.
+I do not have to over-explain or apologize for my boundaries.
+My needs matter just as much as anyone else's.
+I am allowed to take up space without shrinking myself.
+My value stays intact even when someone else fails to recognize it.
+I outgrow spaces and habits that no longer honor my peace.
+I deserve relationships where I feel safe, heard, and valued.
+I do not have to earn rest, kindness, or belonging.
+Protecting my energy is an act of self-respect, not selfishness.
+I trust my own judgment and inner compass.
+I am allowed to change my mind as I gather new wisdom.
+Other people's opinions of me are not mine to carry or manage.
+I choose connections that feel mutual, warm, and genuine.
+My voice matters, even when it feels quiet or uncertain.
+I am whole on my own, exactly as I am today.
+I release the habit of pleasing others at the cost of my own well-being.
+I deserve the same tenderness I so freely offer to people I love.
+It is okay if not everyone understands my choices.
+I honor my time, my energy, and my inner quiet.
+I am allowed to step back from anything that consistently hurts me.
+Clear boundaries teach others how to treat me with care.
+I do not have to absorb emotions that belong to someone else.
+I am proud of the honesty and integrity I bring into my life.
+I am enough without constantly proving or performing.
+I deserve to be spoken to with patience and respect.
+My intuition is grounded and wise, and I listen when it nudges me.
+I am allowed to put my health ahead of external expectations.
+I let go of guilt whenever I choose what supports my well-being.
+I am worthy of good things arriving without a hidden catch.
+My sensitivity is a gift that deepens my empathy and insight.
+I stand firmly in my values even when it feels unfamiliar.
+I am allowed to disappoint others in order to stay honest with myself.
+I care for myself the way I would care for someone deeply dear to me.
+My story, timeline, and path belong solely to me.
+I deserve clarity, honesty, and ease in my relationships.
+I am not responsible for solving everyone else's problems.
+I honor my human limits without shame.
+I am worthy of joy and celebration, not just endurance.
+I give myself permission to shine without dimming for others.
+My life does not need to mirror anyone else's to be rich and meaningful.
+I choose self-loyalty over external approval.
+I deserve patience while I figure things out step by step.
+My presence brings warmth and thoughtfulness wherever I go.
+I refuse to abandon myself just to keep surface peace.
+I am allowed to ask for what I need clearly and calmly.
+I value depth, authenticity, and quiet confidence.
+I am worthy of gentleness from myself and from those around me.
+My worth is inherent, steady, and permanent.
+I trust myself to hold healthy limits with grace.
+I can be both a work in progress and completely worthy right now.
+I release comparison; my path is uniquely suited to me.
+I honor the wisdom earned through every chapter I have lived.
+I deserve spaces where I can exhale and be fully myself.
+My time is precious, and I invest it intentionally.
+I am allowed to outgrow older versions of myself.
+I stand up for myself with calm, grounded conviction.
+I am worthy of rest even when items remain on my list.
+I embrace all parts of myself with honesty and warmth.
+My feelings never need outside permission to be real.
+I choose alignment over obligation.
+I am proud of how deeply I care for the people I love, including myself.
+I deserve support that feels steady, safe, and respectful.
+I am allowed to keep parts of my life private and sacred.
+I treat my body with respect as my lifelong home.
+I am worthy of joy that feels peaceful and uncomplicated.
+I trust my own timing and refuse to be hurried by outside noise.
+I am complete, capable, and worthy right now.
+Healthy boundaries build stronger, more honest connections.
+I choose to stay on my own side today and every day.
+I forgive myself for what I could not know before I learned it.
+Doing my best looks different from day to day, and every version counts.
+I am allowed to rest without carrying guilt.
+Growth rarely moves in a straight line; dips do not erase my progress.
+I speak to myself with the warmth I offer a close friend.
+It is completely okay to move slowly when my energy is low.
+I release perfectionism and welcome "good enough for today."
+My humanity naturally includes flaws, questions, and learning curves.
+I do not have to carry everything with iron strength every second.
+It is okay to feel tender, tired, or uncertain today.
+I give myself grace on the days when simply getting through is my victory.
+Mistakes are evidence that I am learning and trying, never failing.
+I am allowed to process hard things at my own natural pace.
+Healing often unfolds in quiet, ordinary moments.
+I let go of harsh self-talk; kindness helps me grow far better.
+I am allowed to pause and rest before reaching complete exhaustion.
+Small efforts still matter when my battery is running low.
+I honor my need for comfort, warmth, and unscheduled downtime.
+It is okay not to have every answer mapped out at this stage.
+I am patient with myself as I unlearn old habits of over-functioning.
+I deserve tenderness most of all on my hardest days.
+I release any guilt over unfinished tasks when evening arrives.
+My best effort today is enough, even if it looks quieter than yesterday's.
+I am allowed to hold two mixed feelings at the same time.
+I do not need to punish myself for being human.
+Rest is meaningful work because it restores my spirit and body.
+I give myself permission to reset and begin fresh at any hour.
+I celebrate quiet, private victories that nobody else notices.
+It is okay to want reassurance, comfort, and gentle days.
+I am learning to hold myself with patience rather than pressure.
+Past struggles never disqualify me from a peaceful future.
+I allow myself to be a beginner without judging my speed.
+I let go of rigid rules and listen to what I actually need today.
+Every day I show up for myself with honesty is a good day.
+I am allowed to step back and recharge in quiet solitude.
+I treat missteps as helpful feedback, not verdicts on who I am.
+I listen when my body asks for sleep, water, or stillness.
+I do not have to drag yesterday's regret into today.
+I am gentle with my heart while it adapts to change.
+It is okay to ask for clarity, support, or extra breathing room.
+I am allowed to enjoy simple pleasures even while problems remain unsolved.
+I release the pressure to be everything for everyone.
+My worth is never measured by my output or busyness.
+I give myself real credit for how thoughtfully I keep trying.
+Softness and gentleness are genuine forms of courage.
+I am allowed to take life one unhurried step at a time.
+I forgive myself for the seasons when I was simply surviving.
+I welcome grace into every part of my daily routine.
+I deserve kindness even when I feel messy or overwhelmed.
+I set down yesterday's weight so today has room to breathe.
+I trust that slow, steady healing is deep healing.
+I am allowed to guard my mornings and evenings for peace.
+Honest effort is measured by care, not by burnout.
+I hold space for my own growth with warmth and humor.
+It is okay to pause a project and return when I feel ready.
+I am worthy of care even when my tank feels empty.
+I choose encouragement over self-criticism today.
+Every breath is a fresh chance to treat myself kindly.
+I am allowed to make my days simpler and gentler.
+I release shame and choose self-understanding instead.
+My heart is resilient, even on days when it feels tired.
+I honor both my quiet strength and my need for softness.
+Being present and trying sincerely is more than enough today.
+I am patient with the changing seasons of my life.
+I give myself permission to feel proud of how far I have walked.
+It is safe to lower the bar and take a deep breath.
+Treating myself with kindness transforms how I experience the world.
+I let go of arbitrary timelines and trust my own rhythm.
+I am allowed to comfort myself without waiting for permission.
+I wrap today in patience, grace, and self-compassion.
+I have adapted and rebuilt before, and I carry that wisdom forward.
+Everything I need to take the next step is already within reach.
+I am wiser, steadier, and more capable than I sometimes notice.
+Life's challenges have deepened my wisdom without stealing my warmth.
+I trust my ability to learn and grow at any stage of life.
+My lived experience and intuition guide me well.
+I can navigate difficult things while still caring gently for myself.
+Every small, steady habit I practice is a gift to my future self.
+I am allowed to pivot, evolve, and define success on my own terms.
+Quiet consistency carries me further than frantic bursts of hustle.
+I turn obstacles into stepping stones through patience and focus.
+I am proud of the quiet courage it takes to keep going.
+My mind is adaptable, curious, and resourceful.
+I trust that closed doors often protect my peace and guide me better.
+I bring hard-earned insight into everything I touch.
+I am capable of creating stability and beauty in my own life.
+Even when the horizon looks foggy, I can see the next step clearly.
+I bring calm, clarity, and care into complex situations.
+I am never starting from zero; I am building on rich experience.
+My resilience is quiet, steady, and deeply rooted.
+I celebrate my curiosity and willingness to keep learning.
+I have navigated storms I once worried would overwhelm me.
+I trust myself to make thoughtful choices when the moment arrives.
+Growth often looks like choosing calm where I once chose worry.
+I am becoming more aligned with my true values every day.
+My dedication and heart make a real, lasting difference.
+I am capable of balancing meaningful goals with deep rest.
+I honor every version of me that worked hard to bring me here.
+I welcome new chapters with grounded confidence.
+Steady consistency matters far more than rushing.
+I am resourceful enough to solve things one piece at a time.
+Fresh starts carry new light, and I welcome them calmly.
+My character is shaped in quiet moments of honesty and care.
+I trust my capacity to honor both responsibility and rest.
+I am proof that strength and gentleness belong together.
+Every challenge I walk through deepens my empathy and skill.
+I choose courage over comfort when something truly matters to me.
+My future is shaped by the small, faithful choices I make today.
+I am proud of how reliably I show up for the people I love.
+I have the focus to keep going and the wisdom to pause and rest.
+I trust that sincere effort bears fruit in its own season.
+I am capable of working through problems calmly and step by step.
+My years of experience are rich assets, never limitations.
+I give myself credit for every quiet breakthrough along the way.
+I can hold onto steady hope even while standing in uncertainty.
+I am building a life that feels peaceful on the inside, not just on paper.
+My adaptability is one of my truest strengths.
+I trust that I have everything required for the step right in front of me.
+I meet each new morning with resilience, humor, and heart.
+My past has prepared me well; it does not confine me.
+I am capable of turning small ideas into meaningful realities.
+I honor my courage to grow at my own authentic pace.
+I stand tall in my own story without chasing outside validation.
+I am steady under pressure and soft in moments of peace.
+Every day offers a fresh chance to practice patience and self-trust.
+I am proud of my ability to stay grounded when things get noisy.
+I believe in my ability to shape a balanced, fulfilling life.
+My strength is shown in how kindly I rise after stumbling.
+I trust my instincts; they have guided me safely many times.
+I am growing in wisdom, calm, and quiet self-assurance.
+Nothing can take away the skills, heart, and resilience I have built.
+I welcome good opportunities and trust that I am ready for them.
+I am steady, capable, and resilient through every season.
+Quiet confidence speaks far louder than hurry or noise.
+I trust the person I am becoming.
+I can walk through change without losing my inner center.
+My persistence is gentle, steady, and deeply rooted.
+I am worthy of every good thing I am building toward.
+I bring warmth, care, and steadiness into my own life.
+I am strong enough to stay soft, and wise enough to rest.
+Today holds small moments of beauty waiting to be noticed.
+I am grateful for the quiet strength that carries me each day.
+Good things are allowed to find me easily and naturally.
+I notice and appreciate the ordinary blessings right in front of me.
+Hope is always available, even in small, quiet doses.
+I am thankful for a body that works tirelessly to support me.
+Every sunrise offers a clean, gentle reset.
+I welcome joy in simple forms: warm tea, fresh air, kind words.
+My life holds meaningful moments, both large and small.
+I am grateful for the people who bring warmth and laughter into my days.
+Better days live ahead of me as well as behind me.
+I savor the quiet of the present moment without rushing past it.
+I am thankful for every lesson that taught me how to care for myself better.
+Joy does not require perfection to be real today.
+I trust that life can surprise me with kindness and relief.
+I am grateful for safe, peaceful spaces where I can simply be myself.
+Even on quiet days, meaningful growth is taking root beneath the surface.
+I allow myself to feel genuinely hopeful about what comes next.
+I appreciate the comfort of familiar routines and restful nights.
+My heart stays open to wonder, learning, and gentle joy.
+I am thankful for the courage that carried me to today.
+Inner peace and meaningful purpose coexist comfortably in my life.
+I notice the goodness in myself as readily as I spot it in others.
+Today, I feel grateful for how far I have walked.
+I am worthy of mornings that feel calm and evenings that feel restorative.
+Light always finds a way in, even through narrow openings.
+I am grateful for the freedom to choose how I respond to today.
+Simple, ordinary joys are enough to make today a good day.
+I trust that what is meant for me will align with my peace.
+I honor the memories that shaped me while welcoming new ones.
+I am thankful for moments of laughter that lighten heavy weeks.
+My life carries real value, warmth, and purpose right here and now.
+I welcome rest tonight knowing I showed up sincerely today.
+I am grateful for the stillness that restores my energy.
+Kindness begins inside me and ripples outward naturally.
+I trust the unfolding of my journey, one unhurried day at a time.
+I celebrate the small comforts that make life feel like home.
+I am open to peace, clarity, and unexpected grace today.
+My heart knows how to find beauty even in ordinary hours.
+I am grateful for every breath that anchors me to life.
+Today is a gift I do not need to rush through.
+I believe in my capacity to create moments of calm anywhere.
+I am surrounded by more care and support than I sometimes realize.
+Each day is a fresh page, and I hold the pen with grace.
+I am thankful for the wisdom of slowing down and paying attention.
+Joy is allowed to visit me even in the middle of busy seasons.
+I honor the quiet magic of showing up for myself daily.
+I trust that rest will renew my clarity and strength.
+I am grateful for the resilience woven through my story.
+Peace is my natural home, and I can return to it anytime.
+I welcome tomorrow with an open heart and a rested mind.
+I am worthy of a life that feels gentle, honest, and whole.
+Every small act of self-care is a love note to my future self.
+I appreciate who I am today, not only who I am growing into.
+Calmness, clarity, and kindness walk beside me through this day.
+I am grateful for the wisdom of yesterday and the promise of today.
+My journey is unfolding at the exact pace meant for me.
+I close today with gratitude for my effort, my heart, and my breath.
+I am safe, I am worthy, and I am enough right now.
+After 365 days of showing up for myself, I honor the strength and gentleness within me.
+  `)
     };
 
     const ACCENTS = ["#8fa38a", "#b85d3b", "#3d6b75", "#d9a441", "#4f6d8a", "#d9a79c"];
