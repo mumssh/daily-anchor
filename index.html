@@ -185,11 +185,16 @@
   </div>
 
   <script>
-    // ==========================================
-    // PASTE YOUR FULL 365 ITEMS INTO EACH ARRAY
-    // ==========================================
+    function parseLines(rawText) {
+      return rawText
+        .split("\n")
+        .map(line => line.trim())
+        .filter(line => line.length > 0)
+        .map(line => line.replace(/^\d+\.\s*/, ""));
+    }
+
     const DECKS = {
-grounding: parseLines(`
+      grounding: parseLines(`
 Check-in: Name three ordinary things you feel thankful for right now.
 Check-in: Identify what your mind or body genuinely needs today.
 Check-in: Pause and name the primary emotion sitting with you right now.
@@ -555,8 +560,9 @@ Grounding: Inhale slowly, rest your eyes on one calming detail, and exhale fully
 Grounding: Check in with yourself using the warmth of a patient, trusted friend.
 Grounding: Return to your five senses and let them anchor you in the present.
 Grounding: Close your eyes for three calm breaths and thank yourself for showing up today.
-  `),
-affirmations: parseLines(`
+      `),
+
+      affirmations: parseLines(`
 Anxious feelings are something I experience, not who I am.
 Every emotion moves like weather; this wave will pass through.
 I have more inner strength and resilience than I realize in hard moments.
@@ -922,7 +928,7 @@ My journey is unfolding at the exact pace meant for me.
 I close today with gratitude for my effort, my heart, and my breath.
 I am safe, I am worthy, and I am enough right now.
 After 365 days of showing up for myself, I honor the strength and gentleness within me.
-  `)
+      `)
     };
 
     const ACCENTS = ["#8fa38a", "#b85d3b", "#3d6b75", "#d9a441", "#4f6d8a", "#d9a79c"];
@@ -945,7 +951,6 @@ After 365 days of showing up for myself, I honor the strength and gentleness wit
       const total = DECKS[deck].length;
       const saved = JSON.parse(localStorage.getItem(storageKey(deck)) || "null");
 
-      // Initialize or rebuild if list length changed
       if (!saved || saved.total !== total || !Array.isArray(saved.remaining)) {
         const fresh = {
           total,
@@ -1009,7 +1014,6 @@ After 365 days of showing up for myself, I honor the strength and gentleness wit
       drawNext();
     }
 
-    // Automatically run randomizer on page load
     window.addEventListener("DOMContentLoaded", () => {
       drawNext();
     });
