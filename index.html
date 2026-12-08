@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>365 Daily Grounding & Affirmations</title>
+  <style>
+    :root {
+      --bg: #f8f6f1;
+      --card-bg: #ffffff;
+      --text: #2c302e;
+      --muted: #6e7571;
+      --sage: #8fa38a;
+      --terracotta: #b85d3b;
+      --teal: #3d6b75;
+      --ochre: #d9a441;
+      --slate: #4f6d8a;
+      --blush: #d9a79c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    header {
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #ece8df;
+      padding: 5px;
+      border-radius: 14px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--card-bg);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 36px 28px;
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(44, 48, 46, 0.07);
+      border-top: 10px solid var(--sage);
+      transition: border-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #f1efe9;
+      color: var(--muted);
+    }
+
+    .statement {
+      font-size: 1.35rem;
+      line-height: 1.5;
+      font-weight: 600;
+      margin: 24px 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .progress {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .draw-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 16px;
+      background: var(--text);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.1s ease;
+    }
+
+    .draw-btn:active {
+      transform: scale(0.98);
+    }
+
+    .reset-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-decoration: underline;
+      cursor: pointer;
+      align-self: center;
+      padding: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Daily Anchor</h1>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" id="tab-grounding" onclick="switchDeck('grounding')">
+        Grounding
+      </button>
+      <button class="tab-btn" id="tab-affirmations" onclick="switchDeck('affirmations')">
+        Affirmations
+      </button>
+    </div>
+
+    <main class="card" id="card">
+      <span class="badge" id="deck-badge">Grounding</span>
+      <p class="statement" id="statement-text">Loading...</p>
+      <span class="progress" id="progress-text">1 of 365</span>
+    </main>
+
+    <div class="actions">
+      <button class="draw-btn" onclick="drawNext()">Draw Another</button>
+      <button class="reset-btn" onclick="resetDeck()">Reset Seen History</button>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // PASTE YOUR FULL 365 ITEMS INTO EACH ARRAY
+    // ==========================================
+    const DECKS = {
+      grounding: [
+        "Press both feet flat into the floor and notice the solid support beneath you.",
+        "Box Breathing: Inhale for 4 counts, hold for 4, exhale for 4, hold for 4.",
+        "Check-in: Where in your body are you holding tension right now?",
+        "Name three things within arm's reach and state what each one is used for.",
+        "Take two quick inhales through your nose, then one long exhale through your mouth."
+      ],
+      affirmations: [
+        "I am safe in this present moment.",
+        "Saying 'no' to what drains me is saying 'yes' to my well-being.",
+        "I forgive myself for what I didn't know before I learned it.",
+        "I have rebuilt and adapted before, and I can do it again.",
+        "Today holds small moments of beauty waiting to be noticed."
+      ]
+    };
+
+    const ACCENTS = ["#8fa38a", "#b85d3b", "#3d6b75", "#d9a441", "#4f6d8a", "#d9a79c"];
+    let currentDeck = "grounding";
+
+    function storageKey(deck) {
+      return `daily_anchor_state_v1_${deck}`;
+    }
+
+    function createShuffledIndices(length) {
+      const arr = Array.from({ length }, (_, i) => i);
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function getState(deck) {
+      const total = DECKS[deck].length;
+      const saved = JSON.parse(localStorage.getItem(storageKey(deck)) || "null");
+
+      // Initialize or rebuild if list length changed
+      if (!saved || saved.total !== total || !Array.isArray(saved.remaining)) {
+        const fresh = {
+          total,
+          remaining: createShuffledIndices(total),
+          shownCount: 0,
+          currentIndex: null
+        };
+        saveState(deck, fresh);
+        return fresh;
+      }
+      return saved;
+    }
+
+    function saveState(deck, state) {
+      localStorage.setItem(storageKey(deck), JSON.stringify(state));
+    }
+
+    function drawNext() {
+      const list = DECKS[currentDeck];
+      const state = getState(currentDeck);
+
+      if (state.remaining.length === 0) {
+        document.getElementById("statement-text").textContent =
+          `You have completed all ${list.length} cards in this deck! Tap "Reset Seen History" below to start a fresh cycle.`;
+        document.getElementById("progress-text").textContent = `${list.length} of ${list.length} completed`;
+        return;
+      }
+
+      const nextIndex = state.remaining.pop();
+      state.currentIndex = nextIndex;
+      state.shownCount += 1;
+      saveState(currentDeck, state);
+
+      renderCard(list[nextIndex], state.shownCount, list.length);
+    }
+
+    function renderCard(text, count, total) {
+      const card = document.getElementById("card");
+      const statementEl = document.getElementById("statement-text");
+      const progressEl = document.getElementById("progress-text");
+      const badgeEl = document.getElementById("deck-badge");
+
+      const randomAccent = ACCENTS[Math.floor(Math.random() * ACCENTS.length)];
+      card.style.borderTopColor = randomAccent;
+
+      badgeEl.textContent = currentDeck === "grounding" ? "Grounding" : "Affirmation";
+      statementEl.textContent = text;
+      progressEl.textContent = `${count} of ${total}`;
+    }
+
+    function switchDeck(deck) {
+      currentDeck = deck;
+      document.getElementById("tab-grounding").classList.toggle("active", deck === "grounding");
+      document.getElementById("tab-affirmations").classList.toggle("active", deck === "affirmations");
+      drawNext();
+    }
+
+    function resetDeck() {
+      if (!confirm(`Reset your seen history for ${currentDeck} and reshuffle all cards?`)) return;
+      localStorage.removeItem(storageKey(currentDeck));
+      drawNext();
+    }
+
+    // Automatically run randomizer on page load
+    window.addEventListener("DOMContentLoaded", () => {
+      drawNext();
+    });
+  </script>
+</body>
+</html>
