@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>365 Daily Affirmations</title>
+  <style>
+    :root {
+      --bg: #f8f6f1;
+      --card-bg: #ffffff;
+      --text: #2c302e;
+      --muted: #6e7571;
+      --sage: #8fa38a;
+      --terracotta: #b85d3b;
+      --teal: #3d6b75;
+      --ochre: #d9a441;
+      --slate: #4f6d8a;
+      --blush: #d9a79c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    header {
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 36px 28px;
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(44, 48, 46, 0.07);
+      border-top: 10px solid var(--sage);
+      transition: border-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #f1efe9;
+      color: var(--muted);
+    }
+
+    .statement {
+      font-size: 1.35rem;
+      line-height: 1.5;
+      font-weight: 600;
+      margin: 24px 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .progress {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .draw-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 16px;
+      background: var(--text);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.1s ease;
+    }
+
+    .draw-btn:active {
+      transform: scale(0.98);
+    }
+
+    .reset-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-decoration: underline;
+      cursor: pointer;
+      align-self: center;
+      padding: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Daily Affirmations</h1>
+    </header>
+
+    <main class="card" id="card">
+      <span class="badge">Affirmation</span>
+      <p class="statement" id="statement-text">Loading...</p>
+      <span class="progress" id="progress-text">1 of 365</span>
+    </main>
+
+    <div class="actions">
+      <button class="draw-btn" onclick="drawNext()">Draw Another</button>
+      <button class="reset-btn" onclick="resetDeck()">Reset Seen History</button>
+    </div>
+  </div>
+
+  <script>
+    function parseLines(rawText) {
+      return rawText
+        .split("\n")
+        .map(line => line.trim())
+        .filter(line => line.length > 0)
+        .map(line => line.replace(/^\d+\.\s*/, ""));
+    }
+
+    const AFFIRMATIONS = parseLines(`
+Anxious feelings are something I experience, not who I am.
+Every emotion moves like weather; this wave will pass through.
+I have more inner strength and resilience than I realize in hard moments.
+I am safe right here, and I will find my way through this.
+Thoughts are mental events, not automatic facts.
+Every feeling I have is allowed to exist without shame.
+When tension rises, it is simply my cue to pause and breathe deeply.
+I choose to anchor myself in the present moment right in front of me.
+I pour my energy into what I can influence and release the rest.
+Taking breaks and protecting time for myself is essential, not optional.
+Low-energy, unproductive days are a normal part of being human.
+I am worthy of genuine care, kindness, and steady support.
+The warmth and goodness I admire in others also live inside me.
+On heavy days, simply getting through the day is more than enough.
+I trust myself, honor my path, and stay open to brighter days ahead.
+Welcoming my feelings honestly helps them soften far better than hiding them.
+My emotions carry helpful signals, and I listen to them with curiosity.
+I am inherently worthy of love and belonging just as I am.
+My personal boundaries deserve respect from myself and others.
+Showing up with the best effort I have today is always enough.
+Asking for help is a sign of wisdom and self-awareness.
+My emotional experiences are real and valid.
+I have full permission to say no without guilt.
+Starting over and trying again is always open to me.
+I am capable of building meaningful, wonderful things at my own pace.
+Making mistakes is how I learn, never a measure of my worth.
+I am safe in this present second.
+Discomfort is temporary; I can ride this wave until the water calms.
+My nervous system is learning how to settle into safety again.
+I do not have to believe every worried story my mind invents.
+Steadiness lives within me even when the surface feels choppy.
+I can feel nervous and still move forward thoughtfully.
+My body is trying to keep me safe, and I can thank it while choosing calm.
+I let go of the urge to predict or control every outcome.
+Moving slowly does not mean I am falling behind.
+I am allowed to pause and catch my breath whenever I need to.
+Peace begins the moment I stop fighting what I feel right now.
+I have made it through every difficult day I have ever faced.
+Nothing in this exact moment demands panic from me.
+I can meet heavy moments with one soft, steady breath.
+My mind can quiet down one breath at a time.
+I am grounded, supported, and steady right here.
+Fear is just a passing signal, not an order I have to obey.
+I choose to respond with patience rather than urgency.
+Even when the road looks uncertain, I trust myself to navigate it.
+With every exhale, I release tension I no longer need to hold.
+I am larger than any wave of worry passing through me.
+I do not need every answer today in order to be okay today.
+My peace of mind is worth shielding from unnecessary noise.
+I give myself permission to step back from chaos.
+Small, steady steps will carry me safely through today.
+I am learning to enjoy the quiet spaces between busy hours.
+My worth is never measured by how calm I appear on the outside.
+It is safe for me to lower my guard and exhale slowly.
+I can acknowledge worry without handing it the steering wheel.
+Clarity returns naturally when I give myself space to breathe.
+I am rooted in present reality, not in worst-case imaginings.
+Today, I choose inner peace over rigid perfection.
+My body deserves gentleness whenever it feels overloaded.
+Every conscious breath brings me back to my center.
+I am allowed to move at a sustainable, human pace.
+Storms always pass, and the clear sky remains underneath.
+I trust my ability to recover and reset after stressful moments.
+I can release what lies outside my reach today.
+Quiet steadiness is a genuine strength.
+It is safe to let my mind rest for a while.
+Worrying does not protect me; presence supports me.
+I meet myself with compassion instead of harsh judgment.
+I am secure in who I am, even on shaky days.
+Calm is a daily practice, and I am practicing it right now.
+My heart knows how to return to its steady rhythm.
+I do not have to carry tomorrow's weight on today's shoulders.
+I am allowed to create a pocket of calm in my own space.
+Breathing slowly is enough for this exact moment.
+I release the pressure to fix everything at once.
+I am safe to feel my emotions without judging them.
+My inner steadiness grows stronger every time I pause.
+I choose curiosity over fear when stepping into the unknown.
+Everything does not have to be finished before I allow myself to rest.
+I am grounded like a tree with deep, patient roots.
+I welcome stillness into my mind and body today.
+My calm presence is a gift I offer myself first.
+I can step out of overwhelm one small choice at a time.
+I trust that things can unfold far better than my fears suggest.
+It is safe to let my shoulders drop and my jaw soften.
+Even five minutes of peace is worth savoring.
+Feeling anxious does not make me broken; it makes me human.
+I honor my need for quiet, slowness, and breathing room.
+This moment is manageable, and I am handling it.
+I let go of artificial urgency and step into steady presence.
+My mind deserves kindness, not constant interrogation.
+I feel safe and at home in my own company.
+Peace is always just one slow breath away.
+I trust myself to handle whatever today brings.
+I am calm, capable, and anchored in today.
+I am worthy of respect simply because I am here.
+Saying no to what drains me is saying yes to my well-being.
+I do not have to over-explain or apologize for my boundaries.
+My needs matter just as much as anyone else's.
+I am allowed to take up space without shrinking myself.
+My value stays intact even when someone else fails to recognize it.
+I outgrow spaces and habits that no longer honor my peace.
+I deserve relationships where I feel safe, heard, and valued.
+I do not have to earn rest, kindness, or belonging.
+Protecting my energy is an act of self-respect, not selfishness.
+I trust my own judgment and inner compass.
+I am allowed to change my mind as I gather new wisdom.
+Other people's opinions of me are not mine to carry or manage.
+I choose connections that feel mutual, warm, and genuine.
+My voice matters, even when it feels quiet or uncertain.
+I am whole on my own, exactly as I am today.
+I release the habit of pleasing others at the cost of my own well-being.
+I deserve the same tenderness I so freely offer to people I love.
+It is okay if not everyone understands my choices.
+I honor my time, my energy, and my inner quiet.
+I am allowed to step back from anything that consistently hurts me.
+Clear boundaries teach others how to treat me with care.
+I do not have to absorb emotions that belong to someone else.
+I am proud of the honesty and integrity I bring into my life.
+I am enough without constantly proving or performing.
+I deserve to be spoken to with patience and respect.
+My intuition is grounded and wise, and I listen when it nudges me.
+I am allowed to put my health ahead of external expectations.
+I let go of guilt whenever I choose what supports my well-being.
+I am worthy of good things arriving without a hidden catch.
+My sensitivity is a gift that deepens my empathy and insight.
+I stand firmly in my values even when it feels unfamiliar.
+I am allowed to disappoint others in order to stay honest with myself.
+I care for myself the way I would care for someone deeply dear to me.
+My story, timeline, and path belong solely to me.
+I deserve clarity, honesty, and ease in my relationships.
+I am not responsible for solving everyone else's problems.
+I honor my human limits without shame.
+I am worthy of joy and celebration, not just endurance.
+I give myself permission to shine without dimming for others.
+My life does not need to mirror anyone else's to be rich and meaningful.
+I choose self-loyalty over external approval.
+I deserve patience while I figure things out step by step.
+My presence brings warmth and thoughtfulness wherever I go.
+I refuse to abandon myself just to keep surface peace.
+I am allowed to ask for what I need clearly and calmly.
+I value depth, authenticity, and quiet confidence.
+I am worthy of gentleness from myself and from those around me.
+My worth is inherent, steady, and permanent.
+I trust myself to hold healthy limits with grace.
+I can be both a work in progress and completely worthy right now.
+I release comparison; my path is uniquely suited to me.
+I honor the wisdom earned through every chapter I have lived.
+I deserve spaces where I can exhale and be fully myself.
+My time is precious, and I invest it intentionally.
+I am allowed to outgrow older versions of myself.
+I stand up for myself with calm, grounded conviction.
+I am worthy of rest even when items remain on my list.
+I embrace all parts of myself with honesty and warmth.
+My feelings never need outside permission to be real.
+I choose alignment over obligation.
+I am proud of how deeply I care for the people I love, including myself.
+I deserve support that feels steady, safe, and respectful.
+I am allowed to keep parts of my life private and sacred.
+I treat my body with respect as my lifelong home.
+I am worthy of joy that feels peaceful and uncomplicated.
+I trust my own timing and refuse to be hurried by outside noise.
+I am complete, capable, and worthy right now.
+Healthy boundaries build stronger, more honest connections.
+I choose to stay on my own side today and every day.
+I forgive myself for what I could not know before I learned it.
+Doing my best looks different from day to day, and every version counts.
+I am allowed to rest without carrying guilt.
+Growth rarely moves in a straight line; dips do not erase my progress.
+I speak to myself with the warmth I offer a close friend.
+It is completely okay to move slowly when my energy is low.
+I release perfectionism and welcome "good enough for today."
+My humanity naturally includes flaws, questions, and learning curves.
+I do not have to carry everything with iron strength every second.
+It is okay to feel tender, tired, or uncertain today.
+I give myself grace on the days when simply getting through is my victory.
+Mistakes are evidence that I am learning and trying, never failing.
+I am allowed to process hard things at my own natural pace.
+Healing often unfolds in quiet, ordinary moments.
+I let go of harsh self-talk; kindness helps me grow far better.
+I am allowed to pause and rest before reaching complete exhaustion.
+Small efforts still matter when my battery is running low.
+I honor my need for comfort, warmth, and unscheduled downtime.
+It is okay not to have every answer mapped out at this stage.
+I am patient with myself as I unlearn old habits of over-functioning.
+I deserve tenderness most of all on my hardest days.
+I release any guilt over unfinished tasks when evening arrives.
+My best effort today is enough, even if it looks quieter than yesterday's.
+I am allowed to hold two mixed feelings at the same time.
+I do not need to punish myself for being human.
+Rest is meaningful work because it restores my spirit and body.
+I give myself permission to reset and begin fresh at any hour.
+I celebrate quiet, private victories that nobody else notices.
+It is okay to want reassurance, comfort, and gentle days.
+I am learning to hold myself with patience rather than pressure.
+Past struggles never disqualify me from a peaceful future.
+I allow myself to be a beginner without judging my speed.
+I let go of rigid rules and listen to what I actually need today.
+Every day I show up for myself with honesty is a good day.
+I am allowed to step back and recharge in quiet solitude.
+I treat missteps as helpful feedback, not verdicts on who I am.
+I listen when my body asks for sleep, water, or stillness.
+I do not have to drag yesterday's regret into today.
+I am gentle with my heart while it adapts to change.
+It is okay to ask for clarity, support, or extra breathing room.
+I am allowed to enjoy simple pleasures even while problems remain unsolved.
+I release the pressure to be everything for everyone.
+My worth is never measured by my output or busyness.
+I give myself real credit for how thoughtfully I keep trying.
+Softness and gentleness are genuine forms of courage.
+I am allowed to take life one unhurried step at a time.
+I forgive myself for the seasons when I was simply surviving.
+I welcome grace into every part of my daily routine.
+I deserve kindness even when I feel messy or overwhelmed.
+I set down yesterday's weight so today has room to breathe.
+I trust that slow, steady healing is deep healing.
+I am allowed to guard my mornings and evenings for peace.
+Honest effort is measured by care, not by burnout.
+I hold space for my own growth with warmth and humor.
+It is okay to pause a project and return when I feel ready.
+I am worthy of care even when my tank feels empty.
+I choose encouragement over self-criticism today.
+Every breath is a fresh chance to treat myself kindly.
+I am allowed to make my days simpler and gentler.
+I release shame and choose self-understanding instead.
+My heart is resilient, even on days when it feels tired.
+I honor both my quiet strength and my need for softness.
+Being present and trying sincerely is more than enough today.
+I am patient with the changing seasons of my life.
+I give myself permission to feel proud of how far I have walked.
+It is safe to lower the bar and take a deep breath.
+Treating myself with kindness transforms how I experience the world.
+I let go of arbitrary timelines and trust my own rhythm.
+I am allowed to comfort myself without waiting for permission.
+I wrap today in patience, grace, and self-compassion.
+I have adapted and rebuilt before, and I carry that wisdom forward.
+Everything I need to take the next step is already within reach.
+I am wiser, steadier, and more capable than I sometimes notice.
+Life's challenges have deepened my wisdom without stealing my warmth.
+I trust my ability to learn and grow at any stage of life.
+My lived experience and intuition guide me well.
+I can navigate difficult things while still caring gently for myself.
+Every small, steady habit I practice is a gift to my future self.
+I am allowed to pivot, evolve, and define success on my own terms.
+Quiet consistency carries me further than frantic bursts of hustle.
+I turn obstacles into stepping stones through patience and focus.
+I am proud of the quiet courage it takes to keep going.
+My mind is adaptable, curious, and resourceful.
+I trust that closed doors often protect my peace and guide me better.
+I bring hard-earned insight into everything I touch.
+I am capable of creating stability and beauty in my own life.
+Even when the horizon looks foggy, I can see the next step clearly.
+I bring calm, clarity, and care into complex situations.
+I am never starting from zero; I am building on rich experience.
+My resilience is quiet, steady, and deeply rooted.
+I celebrate my curiosity and willingness to keep learning.
+I have navigated storms I once worried would overwhelm me.
+I trust myself to make thoughtful choices when the moment arrives.
+Growth often looks like choosing calm where I once chose worry.
+I am becoming more aligned with my true values every day.
+My dedication and heart make a real, lasting difference.
+I am capable of balancing meaningful goals with deep rest.
+I honor every version of me that worked hard to bring me here.
+I welcome new chapters with grounded confidence.
+Steady consistency matters far more than rushing.
+I am resourceful enough to solve things one piece at a time.
+Fresh starts carry new light, and I welcome them calmly.
+My character is shaped in quiet moments of honesty and care.
+I trust my capacity to honor both responsibility and rest.
+I am proof that strength and gentleness belong together.
+Every challenge I walk through deepens my empathy and skill.
+I choose courage over comfort when something truly matters to me.
+My future is shaped by the small, faithful choices I make today.
+I am proud of how reliably I show up for the people I love.
+I have the focus to keep going and the wisdom to pause and rest.
+I trust that sincere effort bears fruit in its own season.
+I am capable of working through problems calmly and step by step.
+My years of experience are rich assets, never limitations.
+I give myself credit for every quiet breakthrough along the way.
+I can hold onto steady hope even while standing in uncertainty.
+I am building a life that feels peaceful on the inside, not just on paper.
+My adaptability is one of my truest strengths.
+I trust that I have everything required for the step right in front of me.
+I meet each new morning with resilience, humor, and heart.
+My past has prepared me well; it does not confine me.
+I am capable of turning small ideas into meaningful realities.
+I honor my courage to grow at my own authentic pace.
+I stand tall in my own story without chasing outside validation.
+I am steady under pressure and soft in moments of peace.
+Every day offers a fresh chance to practice patience and self-trust.
+I am proud of my ability to stay grounded when things get noisy.
+I believe in my ability to shape a balanced, fulfilling life.
+My strength is shown in how kindly I rise after stumbling.
+I trust my instincts; they have guided me safely many times.
+I am growing in wisdom, calm, and quiet self-assurance.
+Nothing can take away the skills, heart, and resilience I have built.
+I welcome good opportunities and trust that I am ready for them.
+I am steady, capable, and resilient through every season.
+Quiet confidence speaks far louder than hurry or noise.
+I trust the person I am becoming.
+I can walk through change without losing my inner center.
+My persistence is gentle, steady, and deeply rooted.
+I am worthy of every good thing I am building toward.
+I bring warmth, care, and steadiness into my own life.
+I am strong enough to stay soft, and wise enough to rest.
+Today holds small moments of beauty waiting to be noticed.
+I am grateful for the quiet strength that carries me each day.
+Good things are allowed to find me easily and naturally.
+I notice and appreciate the ordinary blessings right in front of me.
+Hope is always available, even in small, quiet doses.
+I am thankful for a body that works tirelessly to support me.
+Every sunrise offers a clean, gentle reset.
+I welcome joy in simple forms: warm tea, fresh air, kind words.
+My life holds meaningful moments, both large and small.
+I am grateful for the people who bring warmth and laughter into my days.
+Better days live ahead of me as well as behind me.
+I savor the quiet of the present moment without rushing past it.
+I am thankful for every lesson that taught me how to care for myself better.
+Joy does not require perfection to be real today.
+I trust that life can surprise me with kindness and relief.
+I am grateful for safe, peaceful spaces where I can simply be myself.
+Even on quiet days, meaningful growth is taking root beneath the surface.
+I allow myself to feel genuinely hopeful about what comes next.
+I appreciate the comfort of familiar routines and restful nights.
+My heart stays open to wonder, learning, and gentle joy.
+I am thankful for the courage that carried me to today.
+Inner peace and meaningful purpose coexist comfortably in my life.
+I notice the goodness in myself as readily as I spot it in others.
+Today, I feel grateful for how far I have walked.
+I am worthy of mornings that feel calm and evenings that feel restorative.
+Light always finds a way in, even through narrow openings.
+I am grateful for the freedom to choose how I respond to today.
+Simple, ordinary joys are enough to make today a good day.
+I trust that what is meant for me will align with my peace.
+I honor the memories that shaped me while welcoming new ones.
+I am thankful for moments of laughter that lighten heavy weeks.
+My life carries real value, warmth, and purpose right here and now.
+I welcome rest tonight knowing I showed up sincerely today.
+I am grateful for the stillness that restores my energy.
+Kindness begins inside me and ripples outward naturally.
+I trust the unfolding of my journey, one unhurried day at a time.
+I celebrate the small comforts that make life feel like home.
+I am open to peace, clarity, and unexpected grace today.
+My heart knows how to find beauty even in ordinary hours.
+I am grateful for every breath that anchors me to life.
+Today is a gift I do not need to rush through.
+I believe in my capacity to create moments of calm anywhere.
+I am surrounded by more care and support than I sometimes realize.
+Each day is a fresh page, and I hold the pen with grace.
+I am thankful for the wisdom of slowing down and paying attention.
+Joy is allowed to visit me even in the middle of busy seasons.
+I honor the quiet magic of showing up for myself daily.
+I trust that rest will renew my clarity and strength.
+I am grateful for the resilience woven through my story.
+Peace is my natural home, and I can return to it anytime.
+I welcome tomorrow with an open heart and a rested mind.
+I am worthy of a life that feels gentle, honest, and whole.
+Every small act of self-care is a love note to my future self.
+I appreciate who I am today, not only who I am growing into.
+Calmness, clarity, and kindness walk beside me through this day.
+I am grateful for the wisdom of yesterday and the promise of today.
+My journey is unfolding at the exact pace meant for me.
+I close today with gratitude for my effort, my heart, and my breath.
+I am safe, I am worthy, and I am enough right now.
+After 365 days of showing up for myself, I honor the strength and gentleness within me.
+    `);
+
+    const ACCENTS = ["#8fa38a", "#b85d3b", "#3d6b75", "#d9a441", "#4f6d8a", "#d9a79c"];
+    const STORAGE_KEY = "daily_affirmations_state_v1";
+
+    function createShuffledIndices(length) {
+      const arr = Array.from({ length }, (_, i) => i);
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function getState() {
+      const total = AFFIRMATIONS.length;
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+
+      if (!saved || saved.total !== total || !Array.isArray(saved.remaining)) {
+        const fresh = {
+          total,
+          remaining: createShuffledIndices(total),
+          shownCount: 0,
+          currentIndex: null
+        };
+        saveState(fresh);
+        return fresh;
+      }
+      return saved;
+    }
+
+    function saveState(state) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function drawNext() {
+      const state = getState();
+
+      if (state.remaining.length === 0) {
+        document.getElementById("statement-text").textContent =
+          `You have completed all ${AFFIRMATIONS.length} affirmations! Tap "Reset Seen History" below to start a fresh cycle.`;
+        document.getElementById("progress-text").textContent =
+          `${AFFIRMATIONS.length} of ${AFFIRMATIONS.length} completed`;
+        return;
+      }
+
+      const nextIndex = state.remaining.pop();
+      state.currentIndex = nextIndex;
+      state.shownCount += 1;
+      saveState(state);
+
+      renderCard(AFFIRMATIONS[nextIndex], state.shownCount, AFFIRMATIONS.length);
+    }
+
+    function renderCard(text, count, total) {
+      const card = document.getElementById("card");
+      const statementEl = document.getElementById("statement-text");
+      const progressEl = document.getElementById("progress-text");
+
+      const randomAccent = ACCENTS[Math.floor(Math.random() * ACCENTS.length)];
+      card.style.borderTopColor = randomAccent;
+
+      statementEl.textContent = text;
+      progressEl.textContent = `${count} of ${total}`;
+    }
+
+    function resetDeck() {
+      if (!confirm("Reset your seen history and reshuffle all 365 affirmations?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      drawNext();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      drawNext();
+    });
+  </script>
+</body>
+</html>
