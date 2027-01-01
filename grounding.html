@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>365 Daily Grounding</title>
+  <style>
+    :root {
+      --bg: #f8f6f1;
+      --card-bg: #ffffff;
+      --text: #2c302e;
+      --muted: #6e7571;
+      --sage: #8fa38a;
+      --terracotta: #b85d3b;
+      --teal: #3d6b75;
+      --ochre: #d9a441;
+      --slate: #4f6d8a;
+      --blush: #d9a79c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    header {
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 36px 28px;
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(44, 48, 46, 0.07);
+      border-top: 10px solid var(--teal);
+      transition: border-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #f1efe9;
+      color: var(--muted);
+    }
+
+    .statement {
+      font-size: 1.35rem;
+      line-height: 1.5;
+      font-weight: 600;
+      margin: 24px 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .progress {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .draw-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 16px;
+      background: var(--text);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.1s ease;
+    }
+
+    .draw-btn:active {
+      transform: scale(0.98);
+    }
+
+    .reset-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-decoration: underline;
+      cursor: pointer;
+      align-self: center;
+      padding: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Daily Grounding</h1>
+    </header>
+
+    <main class="card" id="card">
+      <span class="badge">Grounding</span>
+      <p class="statement" id="statement-text">Loading...</p>
+      <span class="progress" id="progress-text">1 of 365</span>
+    </main>
+
+    <div class="actions">
+      <button class="draw-btn" onclick="drawNext()">Draw Another</button>
+      <button class="reset-btn" onclick="resetDeck()">Reset Seen History</button>
+    </div>
+  </div>
+
+  <script>
+    function parseLines(rawText) {
+      return rawText
+        .split("\n")
+        .map(line => line.trim())
+        .filter(line => line.length > 0)
+        .map(line => line.replace(/^\d+\.\s*/, ""));
+    }
+
+    const GROUNDING = parseLines(`
+Name 5 things you can see right now, noticing their exact colors and shapes.
+Press both feet flat against the floor and notice the solid support beneath you.
+Inhale slowly for 4 seconds, hold for 4, exhale for 4, and pause for 4.
+Name 4 physical textures you can touch right now—fabric, wood, metal, or skin.
+Drop your shoulders away from your ears and unclench your jaw on a long exhale.
+Listen closely and identify 3 distinct sounds in your environment, near or far.
+Inhale gently for 4 seconds, hold for 7, and exhale softly through your mouth for 8.
+Place one hand over your chest and the other on your belly; feel them rise and fall.
+Look around and find every object in the room that is a shade of blue.
+Notice 2 subtle scents in the air around you right now.
+Take a slow sip of water and pay attention to its temperature and sensation as you swallow.
+Silently state your full name, today's date, your current city, and one thing you see.
+Stretch your fingers wide apart for 5 seconds, then slowly curl and release them.
+Rub your palms together briskly until they feel warm, then rest them gently over your eyes.
+Count backward from 100 by 7s silently to give your mind a clear, neutral anchor.
+Notice the exact temperature of the air touching your face, neck, and hands.
+Trace the outline of a nearby object slowly with your eyes from corner to corner.
+Tap your fingertips lightly together one by one: index, middle, ring, pinky, and back.
+Let your exhale be slightly longer than your inhale for the next 5 breaths.
+Name 5 items in the room that are made of wood, glass, or paper.
+Sit back fully into your chair and feel the backrest supporting your spine.
+Gently roll your neck from side to side, pausing wherever you feel tightness.
+Focus on a single small detail—a leaf, a shadow, or a grain of wood—for 20 seconds.
+Press your thumbs firmly against the center of your palms for 5 seconds, then release.
+Pick a letter of the alphabet and silently name 5 calming things that start with it.
+Notice the weight of your hands resting in your lap or against the table.
+Take three slow breaths while silently repeating: "Here. Now. Safe."
+Look out a window or across the room and find the farthest point you can clearly see.
+Wiggle your toes inside your shoes or against the floor, one foot at a time.
+Clench your fists tightly for 5 seconds to notice the tension, then drop them completely limp.
+Name 1 thing you can taste right now, or recall a familiar favorite flavor.
+Follow a slow rectangular pattern with your eyes: breathe in along the short sides, out along the long sides.
+Notice where light is landing in this room and how the shadows fall beside it.
+Place your flat palms on a cool surface nearby and focus on the temperature change.
+Count 5 different shades of green, brown, or neutral tones visible around you.
+Hum softly for one full exhale and notice the gentle vibration in your chest and throat.
+Slowly lift your heels off the floor, press your toes down, and lower them with control.
+List 3 objects within arm's reach and describe their weight and shape silently.
+Relax your forehead, soften the space between your eyebrows, and rest your tongue on the floor of your mouth.
+Take one deep breath as if smelling a warm cup of coffee or tea, then sigh it out slowly.
+Observe your thoughts like leaves floating past on a calm stream—just watch them drift by.
+Name 4 cities, countries, or peaceful places in nature you would enjoy visiting.
+Grip the edges of your chair gently for 5 seconds to feel anchored in place, then let go.
+Close your eyes for 10 seconds and notice the quietest sound you can pick up.
+Straighten your spine gently as if a soft string were lifting the crown of your head.
+Trace a slow figure-eight pattern on your knee or palm using one fingertip.
+Check in with your body from toes to forehead, softening any area holding quiet tension.
+Name 3 ordinary things in your immediate space that make life easier or more comfortable.
+Exhale completely through pursed lips as if slowly cooling a spoonful of warm soup.
+Take one steady breath and silently remind yourself: "I am right here in this moment."
+Find 3 round objects in your current view and notice their curves.
+Spot 4 straight lines in the room—doorframes, table edges, or window panes.
+Notice the lightest and darkest shadows visible from where you are sitting.
+Find an object with a pattern (stripes, grain, weave) and study its rhythm for 15 seconds.
+Look at something colored red, orange, or terracotta nearby.
+Look at something colored yellow, gold, or cream nearby.
+Look at something colored green—a plant, a book spine, or a small accessory.
+Look at something colored white and notice the subtle warm or cool tones inside it.
+Count how many corners you can see on the ceiling or walls from your seat.
+Shift your focus from the tip of your thumb to the farthest wall, then back twice.
+Notice the reflections on a glass, screen, mug, or metallic surface nearby.
+Pick one object and silently describe it in 5 neutral words, like a museum label.
+Scan the room slowly from left to right, pausing for one second on each item you pass.
+Scan the room slowly from right to left and notice something you missed the first time.
+Find 3 things in your space that are taller than your waist.
+Find 3 things in your space that are smaller than the palm of your hand.
+Notice the empty space between two objects—air, stillness, and room to breathe.
+Look up slightly toward the ceiling or sky and widen your peripheral vision.
+Soften your gaze so you take in the entire room at once rather than staring at one spot.
+Spot 2 objects made of metal and notice how light glints off them.
+Find 2 objects made of fabric and imagine how they would feel against your fingertips.
+Look at the floor directly beneath your feet and observe its texture and color.
+Find a doorway, window, or opening and silently name what lies beyond it.
+Count 5 small details on your hands—lines, knuckles, nails, or skin tone shifts.
+Notice how your clothing drapes and folds around your arms and knees.
+Look at a piece of artwork, photo, or decor nearby and notice its main colors.
+Find an object that brings you a quiet sense of comfort and rest your eyes on it.
+Count every light source in the room, both natural and artificial.
+Notice if any plants, curtains, or shadows are gently moving right now.
+Look down at your shoes, socks, or bare feet and remind yourself where you are standing.
+Trace the shape of a circle slowly in the air with your eyes.
+Trace the shape of a triangle slowly on the wall in front of you with your gaze.
+Find 3 items that were created or arranged to help you get through the day.
+Notice the distance between your chair and the nearest wall.
+Look closely at a single grain of dust floating in a sunbeam or near a lamp.
+Count 4 objects around you that have letters, numbers, or labels printed on them.
+Rest your eyes for 15 seconds by looking at the most neutral, uncluttered wall nearby.
+Find 2 matte surfaces and 2 shiny surfaces in your immediate view.
+Look at your favorite mug, pen, or small desk item as if seeing it for the first time.
+Notice the color of the sky right now, or imagine the exact shade it turns at dusk.
+Find 3 rectangular shapes overlapping each other in the room.
+Observe the symmetry in any object nearby—a chair, book, bottle, or window.
+Notice how bright or dim the lighting feels on your eyes and adjust if you need to.
+Find one natural element visible from here—wood, stone, water, soil, or a leaf.
+Look at the clock once, note the exact minute, and agree to stay in this minute.
+Count 3 items resting on a flat surface that are completely still right now.
+Find something soft-looking in the room and rest your gaze there for three breaths.
+Notice where the walls meet the floor in two different corners of the room.
+Look across the room and silently thank this space for sheltering you today.
+Blink slowly 5 times, letting your eyelids rest closed for a full second each time.
+Rub your thumb and index finger together gently, noticing the tiny ridges of your fingerprint.
+Smooth your palms slowly down the fabric of your sleeves or pants.
+Hold a warm mug, bottle, or smooth stone and focus completely on the heat or coolness.
+Press your fingertips lightly against a wooden table or desk and feel its solidity.
+Notice the sensation of your back pressing against the chair behind you.
+Feel the point where your elbows or forearms rest on a surface or your lap.
+Run your fingers gently along the edge of a piece of paper or a notebook cover.
+Notice the subtle weight of your eyeglasses, watch, ring, or clothing on your skin.
+Cup one hand around the other gently, as if holding something precious and calm.
+Splash cool water lightly on your wrists or press a cool bottle against your inner wrist.
+Feel the difference between the warmth of your palm and the coolness of the back of your hand.
+Press your heels firmly into the ground for 3 seconds, then relax your arches.
+Notice where your socks or shoes hug the sides of your feet.
+Stroke the back of one hand slowly with the fingertips of the other hand.
+Tap your collarbone lightly with two fingertips 10 times in a slow, steady beat.
+Place one flat hand on the side of your neck and feel the steady warmth beneath your skin.
+Press your fingertips together like a gentle tent and notice the subtle pulse in your thumbs.
+Feel the texture of the chair cushion or seat directly beneath you.
+Slide your feet slowly forward and back on the floor once to feel the grip beneath them.
+Hold a cold object for 10 seconds and notice the crisp sensation waking up your focus.
+Gently pinch the soft skin between your thumb and index finger for 5 seconds, then release.
+Feel the airflow from a fan, air conditioner, or open window against your cheek.
+Rest your hands open, palms facing upward on your thighs, feeling the air on them.
+Turn your hands palms-down on your thighs and notice the grounding contact with fabric.
+Interlace your fingers gently and notice how comfortably your hands fit together.
+Trace each fingernail slowly with the thumb of the same hand.
+Touch a smooth surface, then a slightly rougher surface, comparing the two silently.
+Rest your forehead lightly against your fingertips for two slow breaths.
+Notice the temperature inside your nose as you inhale cool air and exhale warm air.
+Press the pads of your toes gently against the sole of your shoe, then spread them.
+Hug a pillow, folded blanket, or your own arms softly across your chest for 15 seconds.
+Gently massage your earlobes between your thumb and index finger for 10 seconds.
+Notice the sensation of your hair resting against your forehead, neck, or shoulders.
+Press both palms together at chest height in a light, steady push for 5 seconds, then soften.
+Run your thumbnail lightly across a woven surface or seam nearby.
+Notice the warmth resting behind your knees where your legs bend.
+Place a cool damp cloth or your cool palms gently over the back of your neck.
+Squeeze your upper arms gently from shoulder to elbow to feel the edges of your body.
+Tap your palms softly against your outer thighs 8 times in a slow alternating rhythm.
+Notice which part of your body feels the warmest right now.
+Notice which part of your body feels the coolest right now.
+Press your shoulder blades gently into the backrest of your chair and let them widen.
+Rest your chin lightly on your hand for a moment, feeling the steady support.
+Unbutton, loosen, or adjust any collar, sleeve, or strap that feels tight.
+Feel the steady rise of your ribs to the sides when you take a slow breath.
+Curl your toes softly upward toward your shins for 3 seconds, then let them rest.
+Draw a slow circle in the center of your left palm with your right index finger, then switch.
+Notice the solid floor beneath your ankles, calves, and thighs.
+Press your lips lightly together, feel their warmth, then part them slightly on an exhale.
+Feel gravity gently holding you safe and steady in your seat right now.
+Close your eyes briefly and name the farthest sound you can hear right now.
+Listen for the closest sound to your body—your breath, clothing, or a ticking watch.
+Notice a steady background hum, like a fan, fridge, air conditioner, or distant traffic.
+Listen for 15 seconds without trying to label the sounds—just let them wash past.
+Find one sound made by nature—wind, birds, rain, or rustling leaves.
+Notice the subtle silence or pause sitting between two sounds.
+Count how many distinct sound layers exist in the room at this exact second.
+Say your own first name aloud (or silently) in a calm, reassuring tone.
+Whisper the word "peace" once on a long, quiet exhale.
+Listen to the rhythm of your own breathing without trying to change it.
+Notice whether sounds around you feel sharp, soft, steady, or fading.
+Tap your desk twice gently with one fingertip and listen until the sound completely fades.
+Hum a single low, comfortable note for as long as one gentle exhale lasts.
+Recall the sound of ocean waves rolling onto shore and imagine matching your breath to it.
+Recall the sound of soft rain tapping on a window or rooftop.
+Listen for footsteps, voices, or movement outside the room and remind yourself you are safe inside.
+Notice the faint rustle when you shift your weight slightly in your chair.
+Say aloud (or silently): "Right now, my only job is this next breath."
+Snap your fingers softly once (or tap your knee) to bring your attention sharply back to now.
+Listen closely to a clock or quiet electronic hum for 10 full seconds.
+Notice if your left ear and right ear are picking up different sounds.
+Repeat a calming three-word phrase silently: "Slow, steady, safe."
+Imagine turning down the volume knob on noisy thoughts by just two notches.
+Exhale with a soft "shhh" sound like gentle wind moving through trees.
+Listen to the sound of pouring water or a sip as you swallow slowly.
+Count 5 sounds you have heard earlier today that have already come and gone.
+Notice if there is music playing nearby and follow just one instrument or beat.
+Let your exhale make a quiet "haaa" sigh to release built-up chest tension.
+Listen for the quietest sound hidden behind the loudest sound in the room.
+Silently read the next sign, book title, or label you see, focusing on the shape of each word.
+Notice the soft sound of your palms rubbing together slowly.
+Recall the comforting sound of a loved one's laugh or a favorite quiet song.
+Listen to the stillness in the room for 10 seconds as if it were a song itself.
+Speak one kind sentence to yourself in a whisper: "I am doing okay right now."
+Count down silently from 5 to 1 in sync with 5 quiet exhales.
+Pay attention to the sound of a zipper, pen click, or page turn right beside you.
+Listen as if you are sitting on a quiet porch early in the morning.
+Notice which sounds feel calming and which ones you can gently let drift into the background.
+Hum the first line of a familiar lullaby or peaceful melody inside your head.
+Focus solely on the sound of air moving in and out past your lips for 4 breaths.
+Imagine dropping a small pebble into a calm pond and listening to the quiet ripple.
+Notice the echo or flatness of the room's acoustics when you tap a surface once.
+Silently say: "This is a moment in time. I am here."
+Listen for any birds, insects, or wind outside a window for 20 seconds.
+Let the hum of distant city life remind you that the world keeps moving steadily.
+Take a slow breath and listen specifically to the end of your exhale.
+Notice how your inner voice sounds when it speaks kindly instead of urgently.
+Whisper "release" softly as you drop your shoulders.
+Listen to your surroundings as a neutral observer—nothing to fix, just noticing.
+End this sound check with one long, quiet exhale into the stillness.
+Take 3 breaths where you inhale through your nose for 3 seconds and exhale for 6.
+Try a physiological sigh: two short inhales through your nose, then one long mouth exhale.
+Breathe in and imagine filling your lower ribs outward like an umbrella opening.
+Let your belly soften completely on the inhale instead of holding it tight.
+Pause gently for 2 seconds at the very bottom of your exhale, where everything is still.
+Imagine your breath is a cool, pale mist moving in and a warm haze moving out.
+Raise both shoulders gently toward your ears for 3 seconds, then let them drop with a sigh.
+Roll both shoulders backward in 3 slow, wide circles.
+Roll both shoulders forward in 3 slow, gentle circles.
+Tilt your right ear lightly toward your right shoulder and breathe into the left side of your neck.
+Tilt your left ear lightly toward your left shoulder and breathe into the right side of your neck.
+Tuck your chin softly toward your chest to stretch the back of your neck for 5 seconds.
+Lift your chin slightly and open your chest for one wide, unhurried breath.
+Circle both ankles slowly 3 times clockwise, then 3 times counterclockwise.
+Extend both legs gently straight in front of you for 5 seconds, then rest your feet down.
+Stretch both arms overhead as if waking up from a deep, restful nap.
+Interlace your fingers behind your head and gently widen your elbows on a slow inhale.
+Do a gentle seated twist to the right, resting your left hand on your right knee for 2 breaths.
+Do a gentle seated twist to the left, resting your right hand on your left knee for 2 breaths.
+Open your mouth wide in an intentional yawn to soften jaw and facial tension.
+Wrinkle your nose and scrunch your face tightly for 3 seconds, then let every muscle go smooth.
+Relax your tongue so it rests softly away from the roof of your mouth.
+Unclench the muscles behind your eyes as if looking gently at a distant horizon.
+Circle both wrists slowly 5 times while releasing tension from your forearms.
+Shake out both hands loosely for 5 seconds as if flicking off droplets of water.
+Stand up for 15 seconds if you can, shifting your weight softly from left foot to right.
+Bend your knees slightly and sway gently side to side like tall grass in a calm breeze.
+Place both hands on your lower back and take two deep breaths into your palms.
+Let your arms hang completely heavy by your sides for 10 seconds.
+Breathe in while silently counting "in, two, three" and out counting "out, two, three, four."
+Imagine each exhale traveling all the way down your spine into the floor beneath you.
+Soften the muscles around your collarbone on your next 3 exhales.
+Press your feet gently apart on the floor to activate your outer thighs for 4 seconds, then relax.
+Open and close your jaw smoothly once or twice to let go of hidden tension.
+Press the tip of your tongue gently behind your upper front teeth and breathe slowly.
+Try alternate nostril breathing for 2 gentle rounds using your thumb and ring finger.
+Take a slow sip of air as if savoring fresh morning air after a rainstorm.
+Exhale steadily through your mouth as if gently blowing out a row of birthday candles.
+Notice the tiny natural lift of your shoulders on an inhale and their natural drop on the exhale.
+Let your hands rest heavy and still on your lap while counting 4 unhurried breaths.
+Arch your upper back gently like a stretching cat for 3 seconds, then soften neutral.
+Curve your spine forward slightly and drop your head gently for one soothing breath.
+Place one hand on your heart center and offer yourself one slow, protective breath.
+Give your temples a gentle circular rub with two fingertips for 10 seconds.
+Smooth your eyebrows outward toward your temples using your index fingers 3 times.
+Gently tap your heels against the floor 10 times in a slow, reassuring rhythm.
+Notice the exact point where your inhale turns smoothly into your exhale.
+Breathe softly into any tight spot in your body without forcing it to vanish.
+Take one deep, nourishing breath as if refilling a quiet inner lantern.
+Exhale completely and notice how much lighter your chest feels right now.
+Name 5 everyday fruits you enjoy eating and picture the color of each one.
+List 4 calm colors and silently recall where you last saw each one today.
+Spell your middle name or favorite word slowly backward inside your mind.
+Count backward from 50 by 3s at a relaxed, unhurried pace.
+Name 5 objects you would pack for a peaceful weekend by the sea.
+Pick a category—books, plants, snacks, or songs—and name 5 favorites.
+Silently list the days of the week in reverse order.
+Recall the exact steps of making your favorite morning cup of coffee or tea.
+Name 5 things in your home that are currently turned off and resting.
+List 4 smells that immediately make you feel calm or nostalgic.
+Name 3 movies, shows, or stories that always leave you feeling comforted.
+Pick one everyday object nearby and think of 3 completely different uses for it.
+Name the months of the year that have 31 days.
+Recall one small, ordinary thing that went right yesterday.
+Name 3 ingredients in your favorite comforting meal.
+Silently trace the alphabet from A to Z, naming one gentle word for the first 5 letters.
+Describe the room you are in using only facts—no opinions, just neutral measurements.
+Remind yourself of today's day of the week, month, and year.
+Name 3 places where you have watched a memorable sunset or full moon.
+Count how many steps it would take to walk from your seat to the nearest door.
+List 4 tools or items that help you stay organized and steady.
+Name 3 animals that move slowly and calmly through their environment.
+Silently recite the numbers 1 through 20, pairing each even number with an exhale.
+Recall the layout of a kitchen or park you know by heart.
+Name 3 things that are completely out of your control today—and set them down mentally.
+Name 2 small things that are completely within your control right now.
+Identify one single next step for the next 15 minutes—nothing further ahead.
+Think of 3 shades of blue you might find in the ocean.
+Name 4 textures you love: warm linen, smooth pebbles, cool ceramic, or soft moss.
+Recall a calm memory from childhood or a restful vacation in 3 simple details.
+List 3 things you appreciate about the current season or weather.
+Name 5 household items that are shaped like circles.
+Count backward from 30 by 2s silently.
+Think of 3 kind words a trusted friend might use to describe you.
+Remind yourself: "Not every thought needs an answer right now."
+Name 3 things you have already completed today, no matter how small.
+Imagine placing a swirling worry inside a clear glass jar and setting it gently on a shelf.
+Recall the feeling of fresh sheets or a comfortable blanket after a long day.
+Name 4 modes of transportation and picture one moving calmly across a horizon.
+Silently state the city, region, and country where your feet are resting today.
+Pick a number between 1 and 10 and name that many calm things in nature.
+Describe your current weather in 3 plain, factual words.
+Remind yourself: "This hour will pass, just like every hour before it."
+Name 3 skills you have learned that once felt difficult.
+List 3 small comforts waiting for you later today or tonight.
+Imagine drawing a neat frame around this exact moment so nothing outside intrudes.
+Name 4 musical instruments and imagine the quiet sound of one.
+Recall the route from your front door to a favorite nearby spot step by step.
+Name 3 things about your current environment that keep you safe right now.
+Remind yourself: "I can handle one calm piece at a time."
+Imagine standing ankle-deep in calm, clear seawater as tiny ripples touch your feet.
+Picture a single leaf slowly settling onto the surface of a quiet pond.
+Visualize a wide, pale sunset softening gradually from amber into deep indigo.
+Imagine the cool, earthy scent of rain touching dry pavement or garden soil.
+Picture a full moon glowing softly behind drifting evening clouds.
+Visualize sturdy tree roots reaching deep into cool, dark earth beneath you.
+Imagine sitting beside a quiet window while gentle afternoon breeze moves the curtains.
+Picture smooth river stones stacked patiently one atop another.
+Visualize warm morning light slowly creeping across a wooden floor.
+Imagine the steady, unhurried tide moving in and out—no rushing, no forcing.
+Think of the quiet resilience of a small plant pushing up toward soft sunlight.
+Look around for anything made of natural fiber, wood, or stone to connect with earth.
+Visualize your nervous system like a snow globe—hold still and let the glitter settle.
+Imagine stepping off a noisy treadmill and sitting on a warm wooden bench.
+Picture yourself watching clouds drift lazily across an open afternoon sky.
+Recall the smell of cedarwood, vanilla, chamomile, or fresh jasmine in calm air.
+Imagine a warm cup resting steadily between both palms, steam curling slowly upward.
+Look at the ground beneath you and picture the solid earth supporting the whole building.
+Silently say: "I do not need to hurry through this exact minute."
+Let your eyes rest gently on a plant, tree, or photograph of nature for 20 seconds.
+Notice the natural rhythm of day turning toward evening, or night toward morning.
+Imagine dipping your fingertips into cool, clear mountain stream water.
+Picture soft sand molding gently underneath your bare feet.
+Visualize a calm lighthouse standing steady while small waves brush its base.
+Imagine opening a window wide inside your mind to let stale thoughts drift out.
+Notice one small thing in your space that feels genuinely peaceful.
+Rest your hands softly over your lap and let the silence feel welcoming.
+Remind yourself: "Slow is safe. Steady is enough."
+Picture a quiet garden path lined with green leaves and soft morning dew.
+Imagine breathing in the quiet calm of an early dawn before the city wakes.
+Notice the simple fact that your lungs breathe for you even when you forget to check.
+Imagine your feet rooted firmly like an old tree that bends gently in wind without breaking.
+Pause for 10 seconds with zero tasks, zero alerts, and zero demands on your mind.
+Recall the peace of watching sunlight sparkle across calm open water.
+Picture a soft blanket of fog lifting gently off distant green hills.
+Remind yourself: "Today only asks for my honest presence, not perfection."
+Visualize gently setting down a heavy backpack you have been carrying all afternoon.
+Notice how quiet your body becomes when you simply stop fidgeting for 15 seconds.
+Imagine a gentle chime ringing once and fading completely into calm silence.
+Let your gaze drift slowly around the edges of the room like tracing a calm border.
+Picture a calm tide smoothing footprints cleanly out of wet sand.
+Remind yourself: "My body knows how to settle when I give it a clear signal."
+Notice the comfort of having a roof overhead and a steady floor beneath you.
+Visualize warm amber candlelight flickering softly in a quiet evening room.
+Imagine exhaling dusty air and inhaling crisp, clear coastal breeze.
+Hold one small soothing object—a pen, bead, stone, or cup—for 20 quiet seconds.
+Silently say: "Right here, right now, I have enough."
+Picture tall pine or bamboo swaying smoothly together in a slow wind.
+Notice the calm feeling that follows even one truly unhurried breath.
+Imagine stepping into a quiet library where your thoughts are allowed to whisper.
+Remind yourself: "Peace is not somewhere far away; I can taste a slice of it right now."
+Picture moonlight drawing a soft silver path across calm dark water.
+Sit completely still for 3 slow breaths and notice how safe stillness can feel.
+Imagine a calm bird resting effortlessly on a thin branch, trusting its balance.
+Notice one small color, texture, or shadow in the room you find quietly pleasing.
+Remind yourself: "I am allowed to pause before responding to anything today."
+Visualize rinsing away today's mental clutter under cool, clear running water.
+Imagine gently closing any open mental browser tabs one by one.
+Picture yourself sitting comfortably beside a calm shoreline with nothing to prove.
+Feel the quiet warmth radiating softly from the center of your chest.
+Silently say: "I return to my breath. I return to my body. I return to now."
+Notice how the air feels on your face after one slow, conscious exhale.
+Visualize a calm horizon stretching wide and quiet ahead of you.
+Take one deep, unhurried breath and honor yourself for pausing today.
+After 365 days of grounding, remember: calm is always just one slow breath away.
+    `);
+
+    const ACCENTS = ["#3d6b75", "#8fa38a", "#4f6d8a", "#b85d3b", "#d9a441", "#d9a79c"];
+    const STORAGE_KEY = "daily_grounding_state_v1";
+
+    function createShuffledIndices(length) {
+      const arr = Array.from({ length }, (_, i) => i);
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function getState() {
+      const total = GROUNDING.length;
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+
+      if (!saved || saved.total !== total || !Array.isArray(saved.remaining)) {
+        const fresh = {
+          total,
+          remaining: createShuffledIndices(total),
+          shownCount: 0,
+          currentIndex: null
+        };
+        saveState(fresh);
+        return fresh;
+      }
+      return saved;
+    }
+
+    function saveState(state) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function drawNext() {
+      const state = getState();
+
+      if (state.remaining.length === 0) {
+        document.getElementById("statement-text").textContent =
+          `You have completed all ${GROUNDING.length} grounding prompts! Tap "Reset Seen History" below to start a fresh cycle.`;
+        document.getElementById("progress-text").textContent =
+          `${GROUNDING.length} of ${GROUNDING.length} completed`;
+        return;
+      }
+
+      const nextIndex = state.remaining.pop();
+      state.currentIndex = nextIndex;
+      state.shownCount += 1;
+      saveState(state);
+
+      renderCard(GROUNDING[nextIndex], state.shownCount, GROUNDING.length);
+    }
+
+    function renderCard(text, count, total) {
+      const card = document.getElementById("card");
+      const statementEl = document.getElementById("statement-text");
+      const progressEl = document.getElementById("progress-text");
+
+      const randomAccent = ACCENTS[Math.floor(Math.random() * ACCENTS.length)];
+      card.style.borderTopColor = randomAccent;
+
+      statementEl.textContent = text;
+      progressEl.textContent = `${count} of ${total}`;
+    }
+
+    function resetDeck() {
+      if (!confirm("Reset your seen history and reshuffle all 365 grounding prompts?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      drawNext();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      drawNext();
+    });
+  </script>
+</body>
+</html>
