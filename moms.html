@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>52 Weekly Reminders for Moms</title>
+  <style>
+    :root {
+      --bg: #f8f6f1;
+      --card-bg: #ffffff;
+      --text: #2c302e;
+      --muted: #6e7571;
+      --sage: #8fa38a;
+      --terracotta: #b85d3b;
+      --teal: #3d6b75;
+      --ochre: #d9a441;
+      --slate: #4f6d8a;
+      --blush: #d9a79c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    header {
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 36px 28px;
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(44, 48, 46, 0.07);
+      border-top: 10px solid var(--blush);
+      transition: border-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #f1efe9;
+      color: var(--muted);
+    }
+
+    .statement {
+      font-size: 1.35rem;
+      line-height: 1.5;
+      font-weight: 600;
+      margin: 24px 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .progress {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .draw-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 16px;
+      background: var(--text);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.1s ease;
+    }
+
+    .draw-btn:active {
+      transform: scale(0.98);
+    }
+
+    .reset-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-decoration: underline;
+      cursor: pointer;
+      align-self: center;
+      padding: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>For Moms</h1>
+      <p class="subtitle">52 Weekly Reminders &amp; Guilt-Free Permissions</p>
+    </header>
+
+    <main class="card" id="card">
+      <span class="badge">Weekly Reminder</span>
+      <p class="statement" id="statement-text">Loading...</p>
+      <span class="progress" id="progress-text">1 of 52</span>
+    </main>
+
+    <div class="actions">
+      <button class="draw-btn" onclick="drawNext()">Draw Another</button>
+      <button class="reset-btn" onclick="resetDeck()">Reset Seen History</button>
+    </div>
+  </div>
+
+  <script>
+    function parseLines(rawText) {
+      return rawText
+        .split("\n")
+        .map(line => line.trim())
+        .filter(line => line.length > 0)
+        .map(line => line.replace(/^\d+\.\s*/, ""));
+    }
+
+    const MOM_REMINDERS = parseLines(`
+I am allowed to drink my coffee or tea while it is still hot, without rushing to the next chore.
+Rest is part of the work—not a reward I have to earn after every dish and sock is put away.
+My kids benefit far more from seeing a calm, rested mom than a constantly exhausted one.
+I am allowed to leave the non-urgent tasks until tomorrow so I can actually sleep tonight.
+Taking 15 quiet minutes for myself does not take love away from my family; it protects my patience for them.
+I am allowed to enjoy a slow, unhurried shower without mentally running through the grocery list.
+Eating the last piece of something I love without offering it away first is completely okay.
+Low-energy days do not make me a failing mom; they simply make me human.
+I have permission to sit down in the middle of the day even when there is still laundry on the chair.
+Closing the kitchen at night is a boundary for my peace, not a reflection on my dedication.
+A warm mug, a quiet corner, and zero interruptions for ten minutes is real self-care.
+I do not have to turn every free pocket of time into something productive for the household.
+I am worthy of comfort and ease, not just endurance.
+My children do not need a perfect mom; they need a real, loving, present one.
+Good enough for today truly is enough—both for my home and for my heart.
+I release the guilt of taking care of my own needs alongside my children's needs.
+A slightly messy house is proof that life, learning, and love are happening inside these walls.
+Asking for help—or letting someone else handle it their way—is wisdom, not weakness.
+I am allowed to say no to extra commitments so I can protect my family's peace and my own.
+When I lose my patience, repairing gently teaches my kids far more than pretending to be spotless.
+I refuse to measure my love for my children by how tired or burnt out I feel.
+It is okay to take the shortcut today—simple meals and easy evenings still nourish my family.
+I let go of comparing my real, behind-the-scenes life to anyone else's highlight reel.
+My worth as a mother is never measured by the cleanliness of the floor.
+I am doing the very best I can with the time, energy, and heart I have today.
+Forgiving myself for hard moments makes room for gentler ones tomorrow.
+I am a whole person with my own dreams, curiosity, and quiet joys—not just the person who runs the house.
+Making something small with my hands purely because it brings me joy is worth the time.
+I am allowed to have hobbies, goals, and quiet interests that have nothing to do with chores.
+Watching a peaceful sunset or looking up at the moon is a valid way to spend my evening.
+I am allowed to grow, learn new things, and invest in my own future while raising my children.
+My laughter, my peace, and my curiosity matter just as much as everyone else's under this roof.
+I am allowed to buy a small treat for myself that is not for the house or for the kids.
+Stepping into stillness—with a favorite scent or a quiet song—reconnects me to myself.
+It is healthy for my children to see me honoring my own boundaries and passions.
+I do not have to disappear into motherhood to be a devoted, loving mom.
+My voice, my opinions, and my well-being deserve space in this family.
+I am allowed to change my mind, pivot my plans, and choose what aligns with my peace.
+Even on busy weeks, a small pocket of creative play keeps my spirit light.
+I am the steady anchor my children trust, even on days when I feel unsure of myself.
+Every meal I prepare, every early morning I wake up, and every hug I give is building their safety.
+My kids will remember the warmth of how I made them feel far more than the items left undone.
+I have navigated sleepless nights, hard transitions, and heavy weeks—and I am still here, still loving.
+I can hold space for my children's big feelings without having to absorb or fix every single one.
+I am allowed to disappoint outside expectations in order to stay honest and gentle with myself.
+Today's small, steady acts of care are planting roots that will last a lifetime.
+I trust myself to make thoughtful choices for my family, one season at a time.
+I am proud of the quiet strength it takes to show up day after day with love.
+My presence is the greatest gift my children receive from me.
+I end today by honoring three small things I handled well, however ordinary they seem.
+Tomorrow is a clean page; tonight I am allowed to put down the weight of the day and rest.
+After 52 weeks of showing up with love, I honor the woman and mother I am right now.
+    `);
+
+    const ACCENTS = ["#d9a79c", "#8fa38a", "#b85d3b", "#d9a441", "#3d6b75", "#4f6d8a"];
+    const STORAGE_KEY = "daily_moms_state_v1";
+
+    function createShuffledIndices(length) {
+      const arr = Array.from({ length }, (_, i) => i);
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function getState() {
+      const total = MOM_REMINDERS.length;
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+
+      if (!saved || saved.total !== total || !Array.isArray(saved.remaining)) {
+        const fresh = {
+          total,
+          remaining: createShuffledIndices(total),
+          shownCount: 0,
+          currentIndex: null
+        };
+        saveState(fresh);
+        return fresh;
+      }
+      return saved;
+    }
+
+    function saveState(state) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function drawNext() {
+      const state = getState();
+
+      if (state.remaining.length === 0) {
+        document.getElementById("statement-text").textContent =
+          `You have read all ${MOM_REMINDERS.length} weekly reminders! Tap "Reset Seen History" below to start a fresh year.`;
+        document.getElementById("progress-text").textContent =
+          `${MOM_REMINDERS.length} of ${MOM_REMINDERS.length} completed`;
+        return;
+      }
+
+      const nextIndex = state.remaining.pop();
+      state.currentIndex = nextIndex;
+      state.shownCount += 1;
+      saveState(state);
+
+      renderCard(MOM_REMINDERS[nextIndex], state.shownCount, MOM_REMINDERS.length);
+    }
+
+    function renderCard(text, count, total) {
+      const card = document.getElementById("card");
+      const statementEl = document.getElementById("statement-text");
+      const progressEl = document.getElementById("progress-text");
+
+      const randomAccent = ACCENTS[Math.floor(Math.random() * ACCENTS.length)];
+      card.style.borderTopColor = randomAccent;
+
+      statementEl.textContent = text;
+      progressEl.textContent = `${count} of ${total}`;
+    }
+
+    function resetDeck() {
+      if (!confirm("Reset your seen history and reshuffle all 52 reminders?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      drawNext();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      drawNext();
+    });
+  </script>
+</body>
+</html>
